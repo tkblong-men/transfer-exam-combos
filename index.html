@@ -2,7 +2,7 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>龍門轉學考資訊站 | 2026簡章日程・投考組合導航</title>
   
   <!-- Google Fonts: Inter & Noto Sans TC -->
@@ -82,80 +82,61 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased pb-24 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
+<body class="bg-slate-50 text-slate-800 font-sans antialiased pb-24 lg:pb-0 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
 
-  <!-- ========================================== -->
-  <!-- 1. 頂部常駐提醒公告 (全部統一用「台」)       -->
-  <!-- ========================================== -->
-  <aside class="bg-brand-50 border-b border-brand-200 text-slate-700 py-2.5 px-4 text-xs leading-relaxed">
-    <div class="max-w-6xl mx-auto flex items-start sm:items-center gap-2">
-      <div class="w-5 h-5 rounded bg-brand-600 text-white flex items-center justify-center shrink-0 mt-0.5 sm:mt-0 text-[11px]">
-        <i class="fa-solid fa-circle-info"></i>
-      </div>
-      <p class="font-medium text-slate-700">
-        <strong class="text-brand-800 font-bold">考情提醒：</strong>最新 2027/116 暑假轉學考簡章尚未公告，各校預計公告的時間會於 2027.03 月陸續公告。目前彙整 2026 年（115學年度）各校轉學考簡章日程與歷年投考組合，供考生提早規劃備考時程。
-      </p>
-    </div>
-  </aside>
-
-  <!-- ========================================== -->
-  <!-- 2. 頂部導覽列 (只有 2 個頁籤，按鈕為 LINE 圖示) -->
-  <!-- ========================================== -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-sky-100 shadow-sm transition-all duration-300">
-    <div class="max-w-6xl mx-auto px-4 pt-3 pb-2">
-      <!-- 頂部品牌與 LINE 圖示按鈕 (不放文字，直接顯示 LINE 圖示畫面) -->
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-brand-600 flex items-center justify-center text-white shadow-md shadow-brand-600/20 shrink-0">
-            <i class="fa-solid fa-graduation-cap text-base"></i>
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <h1 class="text-base font-bold text-slate-900 tracking-tight leading-none">龍門轉學考資訊站</h1>
-            </div>
-            <p class="text-[11px] text-slate-500 font-normal mt-0.5">簡章日程・投考組合導航・考科採計檢索</p>
-          </div>
-        </div>
-
-        <!-- LINE 官方帳號按鈕 (不帶文字，直接顯示 LINE 圖示畫面) -->
-        <a 
-          href="https://lin.ee/XBVQQ4y" 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          title="加入 LINE 官方帳號"
-          class="w-9 h-9 rounded-xl bg-[#06c755] hover:bg-[#05b34c] text-white flex items-center justify-center shadow-sm transition-transform active:scale-95 shrink-0"
-        >
-          <i class="fa-brands fa-line text-2xl"></i>
-        </a>
-      </div>
-
-      <!-- 選單按鈕：僅保留【簡章日程】與【投考組合查詢】2個頁籤 -->
-      <div class="mt-3 p-1 bg-slate-100 rounded-xl flex gap-1">
-        <button 
-          id="tab-btn-brochure" 
-          onclick="switchTab('brochure')" 
-          class="flex-1 py-2 text-xs sm:text-sm font-bold rounded-lg transition-all duration-200 flex items-center justify-center gap-1.5 shadow-sm bg-white text-brand-700"
-        >
-          <i class="fa-regular fa-calendar-check text-sm"></i>
-          <span>簡章日程</span>
-          <span id="brochure-count-badge" class="bg-brand-100 text-brand-700 text-[10px] px-1.5 py-0.2 rounded-full font-semibold">127</span>
-        </button>
-
-        <button 
-          id="tab-btn-combination" 
-          onclick="switchTab('combination')" 
-          class="flex-1 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900"
-        >
-          <i class="fa-solid fa-layer-group text-sm"></i>
-          <span>投考組合查詢</span>
-          <span id="comb-count-badge" class="bg-slate-200 text-slate-600 text-[10px] px-1.5 py-0.2 rounded-full font-semibold">4114</span>
-        </button>
-      </div>
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-lg bg-brand-600 flex items-center justify-center text-white"><i class="fa-solid fa-graduation-cap"></i></span>
+        <span class="text-lg font-bold text-slate-900">龍門轉學考資訊站</span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-700">
+        <button type="button" onclick="switchTab('brochure')" class="hover:text-brand-700">簡章日程</button>
+        <button type="button" onclick="switchTab('combination')" class="hover:text-brand-700">投考組合查詢</button>
+        <a href="#course-info" class="hover:text-brand-700">課程資訊</a>
+        <a href="https://www.long-men.com.tw/EDM/edm364/index.jsp?print_id=22666" target="_blank" rel="noopener noreferrer" onclick="event.preventDefault(); openConsultModal()" class="text-center px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold">預約 1 對 1 諮詢</a>
+      </nav>
+      <a href="https://lin.ee/XBVQQ4y" target="_blank" rel="noopener noreferrer" aria-label="加入 LINE 官方帳號" class="w-9 h-9 rounded-lg bg-[#06c755] hover:bg-[#05b34c] text-white flex items-center justify-center shrink-0"><i class="fa-brands fa-line text-2xl"></i></a>
     </div>
   </header>
 
+  <!-- 首頁大標與搜尋 -->
+  <section class="bg-brand-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 py-10 sm:py-16">
+      <p class="text-sm font-bold text-brand-300">大學轉學考・簡章日程與投考組合</p>
+      <h1 class="mt-2 text-3xl sm:text-5xl font-bold leading-tight">找到你的目標科系<br class="sm:hidden">轉學考資訊</h1>
+      <div role="search" class="mt-6 flex flex-col sm:flex-row gap-3 max-w-3xl">
+        <input id="hero-search" onkeydown="if (event.key === 'Enter' && !event.isComposing) heroSearch()" aria-label="搜尋投考組合" placeholder="輸入學校、科系或考科，例如：台大 資工" class="sm:flex-1 h-12 px-4 rounded-lg text-slate-900 bg-white text-base">
+        <button type="button" onclick="heroSearch()" class="h-12 px-8 rounded-lg bg-[#f59e0b] hover:bg-[#d97706] text-slate-900 font-bold">查詢投考組合</button>
+      </div>
+      <div class="mt-8 flex flex-wrap gap-x-10 gap-y-3 text-sm text-brand-100">
+        <div><strong id="stat-brochure" class="block text-2xl text-white">127</strong>筆簡章日程</div>
+        <div><strong id="stat-school" class="block text-2xl text-white">115</strong>所學校的投考組合</div>
+        <div><strong id="stat-comb" class="block text-2xl text-white">4114</strong>組投考組合</div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="bg-amber-50 border-b border-amber-200 text-amber-950 px-4 py-3 text-sm leading-relaxed">
+    <p class="max-w-6xl mx-auto"><strong>考情提醒：</strong>116 學年度（2027）暑假轉學考簡章尚未公告，各校預計 2027 年 3 月起陸續公告。目前彙整 115 學年度（2026）簡章日程與歷年投考組合，供提早規劃。</p>
+  </aside>
+
+  <div id="query-tabs" class="bg-white border-b border-slate-200 scroll-mt-16">
+    <div class="max-w-6xl mx-auto px-4 flex">
+      <button id="tab-btn-brochure" onclick="switchTab('brochure')" class="flex-1 sm:flex-none sm:px-8 py-4 text-sm sm:text-base border-b-4 flex items-center justify-center gap-2 border-brand-600 text-brand-700 font-bold">
+        <i class="fa-regular fa-calendar-check"></i><span>簡章日程</span>
+        <span id="brochure-count-badge" class="bg-brand-100 text-brand-700 text-xs px-2 rounded-full">127</span>
+      </button>
+      <button id="tab-btn-combination" onclick="switchTab('combination')" class="flex-1 sm:flex-none sm:px-8 py-4 text-sm sm:text-base border-b-4 flex items-center justify-center gap-2 border-transparent text-slate-600 font-medium">
+        <i class="fa-solid fa-layer-group"></i><span>投考組合查詢</span>
+        <span id="comb-count-badge" class="bg-slate-100 text-slate-600 text-xs px-2 rounded-full">4114</span>
+      </button>
+    </div>
+  </div>
+
   <!-- 主內容容器 -->
-  <main class="max-w-6xl mx-auto w-full px-4 pt-4 flex-1">
+  <main class="max-w-6xl mx-auto w-full px-4 pt-6 flex-1">
 
     <!-- ========================================== -->
     <!-- 頁籤一：簡章日程 (手機卡片 / 電腦表格雙模)  -->
@@ -272,7 +253,102 @@
     <!-- ========================================== -->
     <!-- 頁籤二：投考組合查詢 (含全部 4,334 筆資料)   -->
     <!-- ========================================== -->
-    <section id="panel-combination" class="space-y-4 hidden">
+    <section id="panel-combination" class="hidden lg:grid-cols-[260px_minmax(0,1fr)] gap-6 items-start">
+  <!-- ========================================== -->
+  <!-- 5. 投考組合進階篩選抽屜 (Filter Drawer)     -->
+  <!-- ========================================== -->
+  <div id="filter-drawer-backdrop" class="lg:hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300" onclick="toggleFilterDrawer(false)"></div>
+  <div id="filter-drawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-xs sm:max-w-sm bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col lg:static lg:translate-x-0 lg:max-w-none lg:shadow-none lg:rounded-xl lg:border lg:border-slate-200 lg:z-auto">
+    <!-- 抽屜標題 -->
+    <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-filter text-brand-600"></i>
+        <h3 class="text-sm font-bold text-slate-800">篩選條件</h3>
+      </div>
+      <button onclick="toggleFilterDrawer(false)" aria-label="關閉" class="lg:hidden p-1.5 text-slate-400 hover:text-slate-600 rounded">
+        <i class="fa-solid fa-xmark text-base"></i>
+      </button>
+    </div>
+
+    <!-- 抽屜內容 -->
+    <div class="flex-1 overflow-y-auto p-4 space-y-4 text-xs">
+      
+      <!-- 地理分區 -->
+      <div>
+        <label class="block font-bold text-slate-600 mb-1.5">地理分區</label>
+        <div class="grid grid-cols-3 gap-1.5" id="comb-filter-region">
+          <button type="button" onclick="setCombFilterOption('region', 'all', this)" class="comb-filter-btn active py-1.5 px-2 rounded-lg text-xs font-medium border border-brand-500 bg-brand-50 text-brand-700 text-center">全部</button>
+          <button type="button" onclick="setCombFilterOption('region', '北部', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">北部</button>
+          <button type="button" onclick="setCombFilterOption('region', '中部', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">中部</button>
+          <button type="button" onclick="setCombFilterOption('region', '南部', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">南部</button>
+          <button type="button" onclick="setCombFilterOption('region', '東部', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">東部</button>
+          <button type="button" onclick="setCombFilterOption('region', '外島', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">外島</button>
+        </div>
+      </div>
+
+      <!-- 公私立別 -->
+      <div>
+        <label class="block font-bold text-slate-600 mb-1.5">公私立別</label>
+        <div class="grid grid-cols-3 gap-1.5" id="comb-filter-type">
+          <button type="button" onclick="setCombFilterOption('type', 'all', this)" class="comb-filter-btn active py-1.5 px-2 rounded-lg text-xs font-medium border border-brand-500 bg-brand-50 text-brand-700 text-center">全部</button>
+          <button type="button" onclick="setCombFilterOption('type', '公立', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">公立</button>
+          <button type="button" onclick="setCombFilterOption('type', '私立', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">私立</button>
+        </div>
+      </div>
+
+      <!-- 學校體系 -->
+      <div>
+        <label class="block font-bold text-slate-600 mb-1.5">學校體系</label>
+        <div class="grid grid-cols-3 gap-1.5" id="comb-filter-system">
+          <button type="button" onclick="setCombFilterOption('system', 'all', this)" class="comb-filter-btn active py-1.5 px-2 rounded-lg text-xs font-medium border border-brand-500 bg-brand-50 text-brand-700 text-center">全部</button>
+          <button type="button" onclick="setCombFilterOption('system', '一般', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">一般大學</button>
+          <button type="button" onclick="setCombFilterOption('system', '技職', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">技職校院</button>
+          <button type="button" onclick="setCombFilterOption('system', '師範', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">師範大學</button>
+        </div>
+      </div>
+
+      <!-- 招考年級 -->
+      <div>
+        <label class="block font-bold text-slate-600 mb-1.5">招考年級</label>
+        <div class="grid grid-cols-3 gap-1.5" id="comb-filter-grade">
+          <button type="button" onclick="setCombFilterOption('grade', 'all', this)" class="comb-filter-btn active py-1.5 px-2 rounded-lg text-xs font-medium border border-brand-500 bg-brand-50 text-brand-700 text-center">全部</button>
+          <button type="button" onclick="setCombFilterOption('grade', '二年級', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">二年級</button>
+          <button type="button" onclick="setCombFilterOption('grade', '三年級', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">三年級</button>
+        </div>
+      </div>
+
+      <!-- 考核方式 -->
+      <div>
+        <label class="block font-bold text-slate-600 mb-1.5">考核方式</label>
+        <div class="grid grid-cols-2 gap-1.5" id="comb-filter-method">
+          <button type="button" onclick="setCombFilterOption('method', 'all', this)" class="comb-filter-btn active py-1.5 px-2 rounded-lg text-xs font-medium border border-brand-500 bg-brand-50 text-brand-700 text-center">全部方式</button>
+          <button type="button" onclick="setCombFilterOption('method', '筆試', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">含筆試採計</button>
+          <button type="button" onclick="setCombFilterOption('method', '書審', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">含書面審查</button>
+          <button type="button" onclick="setCombFilterOption('method', '面試', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">含面試/術科</button>
+        </div>
+      </div>
+
+      <!-- 類科 -->
+      <div>
+        <label class="block font-bold text-slate-600 mb-1.5">類科</label>
+        <div class="grid grid-cols-2 gap-1.5 [&>button:first-child]:col-span-2" id="comb-filter-category"></div>
+      </div>
+
+    </div>
+
+    <!-- 抽屜動作按鈕 -->
+    <div class="p-4 border-t border-slate-100 bg-slate-50 flex items-center gap-2">
+      <button onclick="resetCombFilters()" class="flex-1 py-2 px-3 bg-white border border-slate-200 text-slate-600 rounded-lg text-xs font-bold hover:bg-slate-100 transition-colors">
+        重設全部
+      </button>
+      <button onclick="applyCombFiltersAndClose()" class="lg:hidden flex-1 py-2 px-3 bg-brand-600 text-white rounded-lg text-xs font-bold hover:bg-brand-700 shadow-sm transition-colors">
+        套用篩選
+      </button>
+    </div>
+  </div>
+
+      <div class="space-y-4 min-w-0">
+
 
       <!-- 考科調整圖例說明 -->
       <div class="bg-amber-50/90 border border-amber-200 text-amber-900 px-3.5 py-2.5 rounded-xl text-xs flex items-center gap-2">
@@ -299,9 +375,9 @@
 
         <!-- 進階篩選抽屜觸發鈕 & 檢視模式切換 -->
         <div class="flex items-center justify-between gap-2 pt-0.5">
-          <button onclick="toggleFilterDrawer(true)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-50 text-brand-700 border border-brand-200 text-xs font-semibold hover:bg-brand-100 transition-colors">
+          <button onclick="toggleFilterDrawer(true)" class="lg:invisible flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-50 text-brand-700 border border-brand-200 text-xs font-semibold hover:bg-brand-100 transition-colors">
             <i class="fa-solid fa-sliders text-xs"></i>
-            <span>多條件進階篩選</span>
+            <span>類科・進階篩選</span>
             <span id="filter-active-count" class="hidden w-4 h-4 rounded-full bg-brand-600 text-white text-[10px] flex items-center justify-center font-bold">0</span>
           </button>
 
@@ -367,13 +443,14 @@
         <p id="comb-end-notice" class="hidden text-xs text-slate-400 py-2">已顯示全部投考組合資料</p>
       </div>
 
+      </div>
     </section>
 
 
     <!-- ========================================== -->
     <!-- 龍門轉學考 課程資訊與專業輔導專區            -->
     <!-- ========================================== -->
-    <section class="mt-10 mb-6 bg-[#f0f7ff] border border-sky-200/90 rounded-2xl p-5 sm:p-7 shadow-sm">
+    <section id="course-info" class="scroll-mt-20 mt-12 mb-10 bg-[#f0f7ff] border border-sky-200/90 rounded-2xl p-5 sm:p-7 shadow-sm">
       <!-- 頂部標題列 -->
       <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-sky-200/60">
         <div class="space-y-2">
@@ -458,32 +535,44 @@
             想要了解更多有關龍門轉學考的課程資訊，或有任何轉學考規劃疑問？歡迎填寫表單立即預約諮詢！
           </p>
         </div>
-        <button 
-          type="button"
-          onclick="openConsultModal()" 
-          class="shrink-0 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#4338ca] hover:bg-[#3730a3] text-white rounded-xl text-xs sm:text-sm font-bold shadow-md shadow-indigo-600/20 transition-all active:scale-95"
-        >
+        <a href="https://www.long-men.com.tw/EDM/edm364/index.jsp?print_id=22666" target="_blank" rel="noopener noreferrer" onclick="event.preventDefault(); openConsultModal()" class="text-center shrink-0 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#4338ca] hover:bg-[#3730a3] text-white rounded-xl text-xs sm:text-sm font-bold shadow-md shadow-indigo-600/20 transition-all active:scale-95">
           <span>填寫預約表單</span>
           <i class="fa-solid fa-arrow-right text-xs"></i>
-        </button>
+        </a>
       </div>
     </section>
 
   </main>
 
+  <footer class="bg-slate-900 text-slate-300 text-sm">
+    <div class="max-w-6xl mx-auto px-4 py-10 grid grid-cols-1 sm:grid-cols-3 gap-8">
+      <div>
+        <div class="text-white font-bold text-base">龍門轉學考資訊站</div>
+        <p class="mt-2 leading-relaxed">簡章日程・投考組合導航・考科採計檢索</p>
+      </div>
+      <div class="flex flex-col items-start gap-2">
+        <div class="text-white font-bold">相關連結</div>
+        <a href="https://www.long-men.com.tw/lectures/inside?str=3714788D2FD1337FFD319B4CC3B3574E&print_id=22666" target="_blank" rel="noopener noreferrer" class="hover:text-white">龍門轉學考課程資訊</a>
+        <a href="https://lin.ee/XBVQQ4y" target="_blank" rel="noopener noreferrer" class="hover:text-white">LINE 官方帳號</a>
+        <a href="https://www.long-men.com.tw/EDM/edm364/index.jsp?print_id=22666" target="_blank" rel="noopener noreferrer" onclick="event.preventDefault(); openConsultModal()" class="text-center hover:text-white">預約 1 對 1 諮詢</a>
+      </div>
+      <div>
+        <div class="text-white font-bold">資料說明</div>
+        <p class="mt-2 leading-relaxed">本站資料僅供參考，實際招生內容以各校正式簡章為準。類科依學系名稱分類。</p>
+      </div>
+    </div>
+  </footer>
+
   <!-- ========================================== -->
   <!-- 3. 置底浮動列：立即預約1對1諮詢 (彈出視窗)    -->
   <!-- ========================================== -->
-  <aside class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] px-4 py-2.5 pb-[calc(0.65rem+env(safe-area-inset-bottom))]">
+  <aside class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] px-4 py-2.5 pb-[calc(0.65rem+env(safe-area-inset-bottom))]">
     <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
       <!-- 立即預約1對1諮詢 按鈕 -->
-      <button 
-        onclick="openConsultModal()" 
-        class="flex-1 py-2.5 px-4 bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm rounded-xl shadow-md shadow-brand-500/20 transition-transform active:scale-[0.98] flex items-center justify-center gap-2"
-      >
+      <a href="https://www.long-men.com.tw/EDM/edm364/index.jsp?print_id=22666" target="_blank" rel="noopener noreferrer" onclick="event.preventDefault(); openConsultModal()" class="text-center flex-1 py-2.5 px-4 bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm rounded-xl shadow-md shadow-brand-500/20 transition-transform active:scale-[0.98] flex items-center justify-center gap-2">
         <i class="fa-solid fa-user-tie text-sm"></i>
         <span>立即預約1對1諮詢</span>
-      </button>
+      </a>
 
       <!-- 輔助 LINE 按鈕 -->
       <a 
@@ -545,93 +634,6 @@
     </div>
   </div>
 
-  <!-- ========================================== -->
-  <!-- 5. 投考組合進階篩選抽屜 (Filter Drawer)     -->
-  <!-- ========================================== -->
-  <div id="filter-drawer-backdrop" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300" onclick="toggleFilterDrawer(false)"></div>
-  <div id="filter-drawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-xs sm:max-w-sm bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
-    <!-- 抽屜標題 -->
-    <div class="p-4 border-b border-slate-100 flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <i class="fa-solid fa-filter text-brand-600"></i>
-        <h3 class="text-sm font-bold text-slate-800">投考組合進階條件篩選</h3>
-      </div>
-      <button onclick="toggleFilterDrawer(false)" class="p-1.5 text-slate-400 hover:text-slate-600 rounded">
-        <i class="fa-solid fa-xmark text-base"></i>
-      </button>
-    </div>
-
-    <!-- 抽屜內容 -->
-    <div class="flex-1 overflow-y-auto p-4 space-y-4 text-xs">
-      
-      <!-- 地理分區 -->
-      <div>
-        <label class="block font-bold text-slate-600 mb-1.5">地理分區</label>
-        <div class="grid grid-cols-3 gap-1.5" id="comb-filter-region">
-          <button type="button" onclick="setCombFilterOption('region', 'all', this)" class="comb-filter-btn active py-1.5 px-2 rounded-lg text-xs font-medium border border-brand-500 bg-brand-50 text-brand-700 text-center">全部</button>
-          <button type="button" onclick="setCombFilterOption('region', '北部', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">北部</button>
-          <button type="button" onclick="setCombFilterOption('region', '中部', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">中部</button>
-          <button type="button" onclick="setCombFilterOption('region', '南部', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">南部</button>
-          <button type="button" onclick="setCombFilterOption('region', '東部', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">東部</button>
-          <button type="button" onclick="setCombFilterOption('region', '外島', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">外島</button>
-        </div>
-      </div>
-
-      <!-- 公私立別 -->
-      <div>
-        <label class="block font-bold text-slate-600 mb-1.5">公私立別</label>
-        <div class="grid grid-cols-3 gap-1.5" id="comb-filter-type">
-          <button type="button" onclick="setCombFilterOption('type', 'all', this)" class="comb-filter-btn active py-1.5 px-2 rounded-lg text-xs font-medium border border-brand-500 bg-brand-50 text-brand-700 text-center">全部</button>
-          <button type="button" onclick="setCombFilterOption('type', '公立', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">公立</button>
-          <button type="button" onclick="setCombFilterOption('type', '私立', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">私立</button>
-        </div>
-      </div>
-
-      <!-- 學校體系 -->
-      <div>
-        <label class="block font-bold text-slate-600 mb-1.5">學校體系</label>
-        <div class="grid grid-cols-3 gap-1.5" id="comb-filter-system">
-          <button type="button" onclick="setCombFilterOption('system', 'all', this)" class="comb-filter-btn active py-1.5 px-2 rounded-lg text-xs font-medium border border-brand-500 bg-brand-50 text-brand-700 text-center">全部</button>
-          <button type="button" onclick="setCombFilterOption('system', '一般', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">一般大學</button>
-          <button type="button" onclick="setCombFilterOption('system', '技職', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">技職校院</button>
-          <button type="button" onclick="setCombFilterOption('system', '師範', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">師範大學</button>
-        </div>
-      </div>
-
-      <!-- 招考年級 -->
-      <div>
-        <label class="block font-bold text-slate-600 mb-1.5">招考年級</label>
-        <div class="grid grid-cols-3 gap-1.5" id="comb-filter-grade">
-          <button type="button" onclick="setCombFilterOption('grade', 'all', this)" class="comb-filter-btn active py-1.5 px-2 rounded-lg text-xs font-medium border border-brand-500 bg-brand-50 text-brand-700 text-center">全部</button>
-          <button type="button" onclick="setCombFilterOption('grade', '二年級', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">二年級</button>
-          <button type="button" onclick="setCombFilterOption('grade', '三年級', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">三年級</button>
-        </div>
-      </div>
-
-      <!-- 考核方式 -->
-      <div>
-        <label class="block font-bold text-slate-600 mb-1.5">考核方式</label>
-        <div class="grid grid-cols-2 gap-1.5" id="comb-filter-method">
-          <button type="button" onclick="setCombFilterOption('method', 'all', this)" class="comb-filter-btn active py-1.5 px-2 rounded-lg text-xs font-medium border border-brand-500 bg-brand-50 text-brand-700 text-center">全部方式</button>
-          <button type="button" onclick="setCombFilterOption('method', '筆試', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">含筆試採計</button>
-          <button type="button" onclick="setCombFilterOption('method', '書審', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">含書面審查</button>
-          <button type="button" onclick="setCombFilterOption('method', '面試', this)" class="comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center">含面試/術科</button>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- 抽屜動作按鈕 -->
-    <div class="p-4 border-t border-slate-100 bg-slate-50 flex items-center gap-2">
-      <button onclick="resetCombFilters()" class="flex-1 py-2 px-3 bg-white border border-slate-200 text-slate-600 rounded-lg text-xs font-bold hover:bg-slate-100 transition-colors">
-        重設全部
-      </button>
-      <button onclick="applyCombFiltersAndClose()" class="flex-1 py-2 px-3 bg-brand-600 text-white rounded-lg text-xs font-bold hover:bg-brand-700 shadow-sm transition-colors">
-        套用篩選
-      </button>
-    </div>
-  </div>
-
   <!-- Toast 訊息通知 -->
   <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-4 py-2 rounded-xl shadow-float text-xs font-medium flex items-center gap-2 pointer-events-none opacity-0 transition-opacity duration-300">
     <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
@@ -646,7 +648,7 @@
        A. 簡章日程資料庫 (全站統一使用「台」，嚴格 6 個欄位)
        學校 / 報名時間 / 書審繳件截止日 / 考試時間 / 簡章按鈕 / 加到 Google 行事曆
        ==================================================== */
-    const brochureData2026 = [{"id": "sch-0", "school": "台北大學", "subName": "", "type": "公立", "system": "一般大學", "region": "北部", "regPeriod": "04/01-04/13", "docDeadline": "2026/4/13", "examDate": "6/20(週六)", "officialUrl": "https://drive.google.com/file/d/1w-dQde9EBgPuBuXTtrVWurOJyWf3RBiM/view?usp=sharing", "calStartDate": "20260401", "calEndDate": "20260413"}, {"id": "sch-1", "school": "健行科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "05/20-07/15", "docDeadline": "2026/7/15", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1I2ioNN_oBnLzGlLehA2_8RzkxzfCZaJw/view?usp=sharing", "calStartDate": "20260520", "calEndDate": "20260715"}, {"id": "sch-2", "school": "世新大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "04/20-05/27", "docDeadline": "2026/5/27", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/10jsBZS3wC_c36fRCgNTJk1hKIED6z2gk/view?usp=sharing", "calStartDate": "20260420", "calEndDate": "20260527"}, {"id": "sch-3", "school": "中國科技大學(台北校區)", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "04/27-08/05", "docDeadline": "2026/8/5", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1QYnY0Svof5iX_SbodwEIyUOViwJfPxWC/view?usp=sharing", "calStartDate": "20260427", "calEndDate": "20260805"}, {"id": "sch-4", "school": "景文科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "04/14-07/30", "docDeadline": "2026/7/30", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1bEaHYDhX3nsWxRT4L3H4_rUL2fN5RrUK/view?usp=sharing", "calStartDate": "20260414", "calEndDate": "20260730"}, {"id": "sch-5", "school": "靜宜大學(大三)", "subName": "", "type": "私立", "system": "一般大學", "region": "中部", "regPeriod": "04/20-05/11", "docDeadline": "2026/5/11", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1STWYvXUyBwroksGAxjy4GOoa4hXxYW6W/view?usp=sharing", "calStartDate": "20260420", "calEndDate": "20260511"}, {"id": "sch-6", "school": "私醫聯招", "subName": "中山醫 / 中國醫 / 長庚 / 高醫 / 慈濟 / 台北醫", "type": "私立", "system": "一般大學", "region": "全國聯招", "regPeriod": "06/01-06/08", "docDeadline": "無", "examDate": "8/1(週六)", "officialUrl": "https://drive.google.com/file/d/1NYfMHnlz08NniqgK-vCtcpMjYNuyarRw/view?usp=drive_link", "calStartDate": "20260601", "calEndDate": "20260608"}, {"id": "sch-7", "school": "華梵大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "04/21-07/07", "docDeadline": "2026/7/7", "examDate": "7/11(週六)", "officialUrl": "https://drive.google.com/file/d/1ZGFtyfY7gxTEI57oysqI3eKlAResuXQk/view?usp=drive_link", "calStartDate": "20260421", "calEndDate": "20260707"}, {"id": "sch-8", "school": "中國科技大學(新竹校區)", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "04/27-08/05", "docDeadline": "2026/8/5", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1XP1LKCYYc2W0C46OGng5-UhchZOEj44v/view?usp=sharing", "calStartDate": "20260427", "calEndDate": "20260805"}, {"id": "sch-9", "school": "政治大學", "subName": "", "type": "公立", "system": "一般大學", "region": "北部", "regPeriod": "05/07-05/13", "docDeadline": "2026/5/13", "examDate": "7/1(週三)", "officialUrl": "https://drive.google.com/file/d/1xFf4XUZ6kjuRVqXnzHMa0RZ2Th5Cn-gr/view?usp=sharing", "calStartDate": "20260507", "calEndDate": "20260513"}, {"id": "sch-10", "school": "醒吾科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "04/21-07/28", "docDeadline": "2026/7/28", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1k-KpdTS2-3o2_YJ7HrQykGf0G2_QJ4A4/view?usp=sharing", "calStartDate": "20260421", "calEndDate": "20260728"}, {"id": "sch-11", "school": "勤益科技大學", "subName": "", "type": "公立", "system": "科技大學", "region": "中部", "regPeriod": "04/28-07/07", "docDeadline": "2026/7/8", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1cx1t3ZABpBzt0g2RCOAmqwAVTYpRCI8M/view?usp=sharing", "calStartDate": "20260428", "calEndDate": "20260707"}, {"id": "sch-12", "school": "高雄大學", "subName": "", "type": "公立", "system": "一般大學", "region": "南部", "regPeriod": "04/29-05/21", "docDeadline": "2026/5/21", "examDate": "6/30(週二)", "officialUrl": "https://drive.google.com/file/d/1Okb4OTGe39PbC6kLdqeaZ0d-miSw5Vep/view?usp=sharing", "calStartDate": "20260429", "calEndDate": "20260521"}, {"id": "sch-13", "school": "高雄大學--運動競技學系", "subName": "", "type": "公立", "system": "一般大學", "region": "南部", "regPeriod": "04/29-05/21", "docDeadline": "2026/5/21", "examDate": "6/30(週二)", "officialUrl": "https://drive.google.com/file/d/13uWcdQn5qgVwpTIinAktkg5bswVYqIX0/view?usp=sharing", "calStartDate": "20260429", "calEndDate": "20260521"}, {"id": "sch-14", "school": "高雄科技大學", "subName": "", "type": "公立", "system": "科技大學", "region": "南部", "regPeriod": "06/01-06/26", "docDeadline": "2026/6/26", "examDate": "7/9(週四)", "officialUrl": "https://drive.google.com/file/d/10pMmdjauOl9khR-sr6cjGyjeqC4e-Td7/view?usp=sharing", "calStartDate": "20260601", "calEndDate": "20260626"}, {"id": "sch-15", "school": "台南大學", "subName": "", "type": "公立", "system": "一般大學", "region": "南部", "regPeriod": "04/29-05/25", "docDeadline": "2026/5/25", "examDate": "6/30(週二)", "officialUrl": "https://drive.google.com/file/d/1j8i8ElZ34BCUrRhhu0bBsytg9y-IoIXP/view?usp=drive_link", "calStartDate": "20260429", "calEndDate": "20260525"}, {"id": "sch-16", "school": "台北藝術大學", "subName": "", "type": "公立", "system": "一般大學", "region": "北部", "regPeriod": "05/04-05/08", "docDeadline": "2026/6/1", "examDate": "6/29(週一)", "officialUrl": "https://drive.google.com/file/d/1Lr0wY-uf_sOYEeWpN4O0Xv5hRoqNMNIF/view?usp=sharing", "calStartDate": "20260504", "calEndDate": "20260508"}, {"id": "sch-17", "school": "東南科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "05/04-07/08", "docDeadline": "2026/7/8", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1SDBJkXuOztjhEIuVXou-AY18yv79Rp_P/view?usp=sharing", "calStartDate": "20260504", "calEndDate": "20260708"}, {"id": "sch-18", "school": "台灣大學", "subName": "", "type": "公立", "system": "一般大學", "region": "北部", "regPeriod": "05/05-05/14", "docDeadline": "2026/5/15", "examDate": "6/27(週六)", "officialUrl": "https://drive.google.com/file/d/1-RnEjYJKNLfU1kIo6aTaH3OdxsflpVwe/view?usp=sharing", "calStartDate": "20260505", "calEndDate": "20260514"}, {"id": "sch-19", "school": "台灣師範大學", "subName": "", "type": "公立", "system": "師範大學", "region": "北部", "regPeriod": "05/05-05/14", "docDeadline": "2026/5/14", "examDate": "6/13(週六)", "officialUrl": "https://drive.google.com/file/d/1YJ7INCgDJJ5yZBibImVk4IzccZzQnO7O/view?usp=sharing", "calStartDate": "20260505", "calEndDate": "20260514"}, {"id": "sch-20", "school": "中信金融管理學院", "subName": "", "type": "私立", "system": "一般大學", "region": "南部", "regPeriod": "05/11-06/12", "docDeadline": "2026/6/12", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1dtej4oZDSj4Dx3iPTn8RLJDDInmrpVUd/view?usp=sharing", "calStartDate": "20260511", "calEndDate": "20260612"}, {"id": "sch-21", "school": "東華大學", "subName": "", "type": "公立", "system": "一般大學", "region": "東部", "regPeriod": "05/18-05/25", "docDeadline": "2026/6/10", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1A9juBzzYDFV1Eok_QazB2E3IYfDbkkaG/view?usp=sharing", "calStartDate": "20260518", "calEndDate": "20260525"}, {"id": "sch-22", "school": "嶺東科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "中部", "regPeriod": "05/11-07/17", "docDeadline": "2026/7/17", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1nxZT5XmO-ZKIgP9NUNYm2HgJajdvlBrY/view?usp=sharing", "calStartDate": "20260511", "calEndDate": "20260717"}, {"id": "sch-23", "school": "台綜大轉學考", "subName": "成功 / 中山 / 中興 / 中正", "type": "公立", "system": "一般大學", "region": "全國聯招", "regPeriod": "05/05-05/14", "docDeadline": "2026/5/13", "examDate": "7/21(週二)", "officialUrl": "https://drive.google.com/file/d/1I9oXjQ_kS-i57xD-E7xidFlkXaeM4Geq/view?usp=sharing", "calStartDate": "20260505", "calEndDate": "20260514"}, {"id": "sch-24", "school": "台北護理健康大學", "subName": "", "type": "公立", "system": "科技大學", "region": "北部", "regPeriod": "05/11-06/05", "docDeadline": "2026/6/4", "examDate": "6/30(週二)", "officialUrl": "https://drive.google.com/file/d/13KD0A7rnGDTTTchq8ANsHhmsAKuJVdXZ/view?usp=sharing", "calStartDate": "20260511", "calEndDate": "20260605"}, {"id": "sch-25", "school": "東吳大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "05/11-06/02", "docDeadline": "2026/6/2", "examDate": "6/28(週日)", "officialUrl": "https://drive.google.com/file/d/1ZPQog-Mr43AadVrNFl1CS7EdderyLnhv/view?usp=sharing", "calStartDate": "20260511", "calEndDate": "20260602"}, {"id": "sch-26", "school": "台灣海洋大學", "subName": "", "type": "公立", "system": "一般大學", "region": "北部", "regPeriod": "05/08-06/08", "docDeadline": "2026/6/8", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/13RS1x4cbmxWE4ZmwssdLoBCwQdHLlOOJ/view?usp=sharing", "calStartDate": "20260508", "calEndDate": "20260608"}, {"id": "sch-27", "school": "台灣科技大學", "subName": "", "type": "公立", "system": "科技大學", "region": "北部", "regPeriod": "05/21-05/27", "docDeadline": "2026/5/27", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1p0abzW5WR5JILhlL-UecCS6NQfeSSl-s/view?usp=sharing", "calStartDate": "20260521", "calEndDate": "20260527"}, {"id": "sch-28", "school": "輔仁大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "05/12-05/25", "docDeadline": "2026/5/25", "examDate": "6/23(週二)", "officialUrl": "https://drive.google.com/file/d/1a4GOybjqexIloA5jzytenjujRq4mY_mr/view?usp=sharing", "calStartDate": "20260512", "calEndDate": "20260525"}, {"id": "sch-29", "school": "台聯大轉學考", "subName": "清華 / 陽明交大 / 中央 / 政大", "type": "公立", "system": "一般大學", "region": "全國聯招", "regPeriod": "05/11-05/13", "docDeadline": "2026/5/14", "examDate": "6/27(週六)", "officialUrl": "https://drive.google.com/file/d/15JMsLh2OY0sYAiHg5e2CA3CMb9NfdI8E/view?usp=sharing", "calStartDate": "20260511", "calEndDate": "20260513"}, {"id": "sch-30", "school": "德育護理健康學院", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "05/14-07/31", "docDeadline": "2026/7/31", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1RsA8urGvgLc477BsfhoLResM58tRHCee/view?usp=sharing", "calStartDate": "20260514", "calEndDate": "20260731"}, {"id": "sch-31", "school": "陽明交通大學", "subName": "", "type": "公立", "system": "一般大學", "region": "北部", "regPeriod": "05/28-06/03", "docDeadline": "2026/6/3", "examDate": "07/12-17", "officialUrl": "https://drive.google.com/file/d/1VdDbOytQSOVMyf_BEPEcfJf7pUrOWHcf/view?usp=sharing", "calStartDate": "20260528", "calEndDate": "20260603"}, {"id": "sch-32", "school": "南開科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "中部", "regPeriod": "05/18-07/10", "docDeadline": "2026/7/10", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1p_gPrW5BzxbMbadl2EtsmZKZ8kJQCrXF/view?usp=sharing", "calStartDate": "20260518", "calEndDate": "20260710"}, {"id": "sch-33", "school": "彰化師範大學", "subName": "", "type": "公立", "system": "師範大學", "region": "中部", "regPeriod": "05/14-05/27", "docDeadline": "2026/5/28", "examDate": "6/29(週一)", "officialUrl": "https://drive.google.com/file/d/1KO-Dq-8ZUGLfO7uDjVU6NoYDDF6Ru47v/view?usp=sharing", "calStartDate": "20260514", "calEndDate": "20260527"}, {"id": "sch-34", "school": "高雄師範大學", "subName": "", "type": "公立", "system": "師範大學", "region": "南部", "regPeriod": "05/14-06/09", "docDeadline": "2026/6/10", "examDate": "7/6(週一)", "officialUrl": "https://drive.google.com/file/d/1WbSV0OiKRJDf_6FroRKm2eew3PjSS2ld/view?usp=sharing", "calStartDate": "20260514", "calEndDate": "20260609"}, {"id": "sch-35", "school": "建國科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "中部", "regPeriod": "05/14-07/29", "docDeadline": "2026/7/29", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1btFsiHw9kNtB3Dlf5gyS5kNKNpp1ERi9/view?usp=sharing", "calStartDate": "20260514", "calEndDate": "20260729"}, {"id": "sch-36", "school": "慈濟大學", "subName": "", "type": "私立", "system": "一般大學", "region": "東部", "regPeriod": "05/18-06/01", "docDeadline": "2026/6/1", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1mkQlZaN08Ki19OPObCT_quA2XpIJOMbV/view?usp=sharing", "calStartDate": "20260518", "calEndDate": "20260601"}, {"id": "sch-37", "school": "屏東大學", "subName": "", "type": "公立", "system": "一般大學", "region": "南部", "regPeriod": "05/18-06/01", "docDeadline": "2026/6/1", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1wdaKSG5ID2d0pmkUElwmIZmNhpIXV9og/view?usp=sharing", "calStartDate": "20260518", "calEndDate": "20260601"}, {"id": "sch-38", "school": "輔英科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "05/12-07/01", "docDeadline": "2026/7/1", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1ZM4yChDYf6zt5yDCgGemJ9gLXdfFS7Iz/view?usp=sharing", "calStartDate": "20260512", "calEndDate": "20260701"}, {"id": "sch-39", "school": "高雄餐旅大學", "subName": "", "type": "公立", "system": "科技大學", "region": "南部", "regPeriod": "05/19-06/02", "docDeadline": "2026/6/2", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/16KELalrrBrXExPxDvta7oPnUrvym3xo-/view?usp=sharing", "calStartDate": "20260519", "calEndDate": "20260602"}, {"id": "sch-40", "school": "虎尾科技大學", "subName": "", "type": "公立", "system": "科技大學", "region": "中部", "regPeriod": "06/09-06/22", "docDeadline": "2026/06/22", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1JnpVq2wbahKU24URoXT8gVvHyFSYSEhg/view?usp=sharing", "calStartDate": "20260609", "calEndDate": "20260622"}, {"id": "sch-41", "school": "台灣體育運動大學", "subName": "", "type": "公立", "system": "一般大學", "region": "中部", "regPeriod": "05/25-06/04", "docDeadline": "2026/6/4", "examDate": "6/27(週六)", "officialUrl": "https://drive.google.com/file/d/1nP5G2-F4-Mka-EvNY_9dyGfjtIBkwmQ5/view?usp=sharing", "calStartDate": "20260525", "calEndDate": "20260604"}, {"id": "sch-42", "school": "雲林科技大學", "subName": "", "type": "公立", "system": "科技大學", "region": "中部", "regPeriod": "05/25-07/07", "docDeadline": "2026/7/8", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1hz1ci8G7lGB3S77i-wR00Fqu0evd86gX/view?usp=sharing", "calStartDate": "20260525", "calEndDate": "20260707"}, {"id": "sch-43", "school": "台北海洋科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "05/18-07/15", "docDeadline": "2026/7/15", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1l5NPGHwCfi0GV-rBbkMm8Qm3nESLeY2g/view?usp=sharing", "calStartDate": "20260518", "calEndDate": "20260715"}, {"id": "sch-44", "school": "長庚科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "05/11-06/02", "docDeadline": "2026/6/2", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1mkoDp_wlLn9zlh60ci5qTil-raFCq8e-/view?usp=sharing", "calStartDate": "20260511", "calEndDate": "20260602"}, {"id": "sch-45", "school": "義守大學", "subName": "", "type": "私立", "system": "一般大學", "region": "南部", "regPeriod": "06/04-07/02", "docDeadline": "2026/7/2", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1Dto_abF736J1coY0qElooql-zF5BA4Si/view?usp=sharing", "calStartDate": "20260604", "calEndDate": "20260702"}, {"id": "sch-46", "school": "台鋼科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "05/07-08/14", "docDeadline": "2026/8/14", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1DLukWGgUzpNWPFlMX3uN1oehJJr40qb9/view?usp=sharing", "calStartDate": "20260507", "calEndDate": "20260814"}, {"id": "sch-47", "school": "暨南國際大學", "subName": "", "type": "公立", "system": "一般大學", "region": "中部", "regPeriod": "05/19-06/12", "docDeadline": "2026/6/12", "examDate": "6/24(週三)", "officialUrl": "https://drive.google.com/file/d/1xSHH-dkE2CcZcAGf-RgUwFFLaRsgDDWc/view?usp=sharing", "calStartDate": "20260519", "calEndDate": "20260612"}, {"id": "sch-48", "school": "台南應用科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "05/19-07/02", "docDeadline": "2026/7/2", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1Nze_Y_vQ1IBmTdjeXUFoHnhN4u51He_W/view?usp=sharing", "calStartDate": "20260519", "calEndDate": "20260702"}, {"id": "sch-49", "school": "台南藝術大學", "subName": "", "type": "公立", "system": "一般大學", "region": "南部", "regPeriod": "05/25-06/05", "docDeadline": "2026/6/5", "examDate": "7/11(週六)", "officialUrl": "https://drive.google.com/file/d/1zl9syTGZPU-FOBrqDZpslYwXvq4YOHjo/view?usp=sharing", "calStartDate": "20260525", "calEndDate": "20260605"}, {"id": "sch-50", "school": "朝陽科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "中部", "regPeriod": "05/27-07/09", "docDeadline": "2026/7/9", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1zjehMo3SLSeauYoIqvtjJjBOGSs0PpTh/view?usp=sharing", "calStartDate": "20260527", "calEndDate": "20260709"}, {"id": "sch-51", "school": "長庚大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "06/09-06/25", "docDeadline": "2026/6/28", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/17uPushRtQwXSriGbiaJ2KKvGgaHAQABR/view?usp=sharing", "calStartDate": "20260609", "calEndDate": "20260625"}, {"id": "sch-52", "school": "僑光科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "中部", "regPeriod": "05/20-07/10", "docDeadline": "2026/7/10", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1-61hdL7mewajQaGq_x7ZzUZFol7KRhYd/view?usp=sharing", "calStartDate": "20260520", "calEndDate": "20260710"}, {"id": "sch-53", "school": "宜蘭大學", "subName": "", "type": "公立", "system": "一般大學", "region": "北部", "regPeriod": "05/21-07/02", "docDeadline": "2026/7/2", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/18dXDW7R-fhmO8Tn1wlSTP_gHB3cy20XA/view?usp=sharing", "calStartDate": "20260521", "calEndDate": "20260702"}, {"id": "sch-54", "school": "銘傳大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "05/25-06/18", "docDeadline": "2026/6/30", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1Ra_o3JBQ7x6OxNzbzzWzUHmr_3XFlF6_/view?usp=sharing", "calStartDate": "20260525", "calEndDate": "20260618"}, {"id": "sch-55", "school": "黎明技術學院", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "05/20-07/08", "docDeadline": "2026/7/8", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1yRbhHSCaTJQaNkQ8jCll6xOsk4SHd4JV/view?usp=sharing", "calStartDate": "20260520", "calEndDate": "20260708"}, {"id": "sch-56", "school": "靜宜大學", "subName": "", "type": "私立", "system": "一般大學", "region": "中部", "regPeriod": "05/26-06/11", "docDeadline": "2026/6/11", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1-NNb235_VijKPB4v5BHTbrDRO4Fix9gS/view?usp=sharing", "calStartDate": "20260526", "calEndDate": "20260611"}, {"id": "sch-57", "school": "元智大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "06/01-06/22", "docDeadline": "2026/6/22", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1oH0FH8f5S1SRmtrc9AbWpkli-41I0WhX/view?usp=sharing", "calStartDate": "20260601", "calEndDate": "20260622"}, {"id": "sch-58", "school": "亞東科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "06/09-07/13", "docDeadline": "2026/7/13", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1WoQ2a2-U_JABjQXBuYgZrp3d-onoGm5T/view?usp=sharing", "calStartDate": "20260609", "calEndDate": "20260713"}, {"id": "sch-59", "school": "中台科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "中部", "regPeriod": "05/27-07/30", "docDeadline": "2026/7/30", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1f2is-wXQVeO5cRZECrqMli8pEs6ANTEg/view?usp=sharing", "calStartDate": "20260527", "calEndDate": "20260730"}, {"id": "sch-60", "school": "體育大學", "subName": "", "type": "公立", "system": "一般大學", "region": "北部", "regPeriod": "05/25-06/15", "docDeadline": "2026/6/16", "examDate": "6/27(週六)", "officialUrl": "https://drive.google.com/file/d/1zg-CugImF6CC3lTZgOQZp82cm9QWWAJt/view?usp=sharing", "calStartDate": "20260525", "calEndDate": "20260615"}, {"id": "sch-61", "school": "台北教育大學", "subName": "", "type": "公立", "system": "師範大學", "region": "北部", "regPeriod": "05/25-06/09", "docDeadline": "2026/6/9", "examDate": "06/29、30、07/01、02", "officialUrl": "https://drive.google.com/file/d/1UmHFK2k6UqzmHqkGBO_QFUe_xeDZQRND/view?usp=sharing", "calStartDate": "20260525", "calEndDate": "20260609"}, {"id": "sch-62", "school": "佛光大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "05/26-07/02", "docDeadline": "2026/7/2", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1RjVbV5gsFa4zHmnQF2wpa-F_nf89hko5/view?usp=sharing", "calStartDate": "20260526", "calEndDate": "20260702"}, {"id": "sch-63", "school": "馬偕醫學大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "05/26-06/16", "docDeadline": "2026/6/16", "examDate": "7/17(週五)", "officialUrl": "https://drive.google.com/file/d/1bXT9NodbqpFErZq1tw0btbXWgW8Mebfc/view?usp=sharing", "calStartDate": "20260526", "calEndDate": "20260616"}, {"id": "sch-64", "school": "致理科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "05/25-07/22", "docDeadline": "2026/7/22", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/16biFSRcVMctcpC2H0wGkcpHVYmYFsbf5/view?usp=sharing", "calStartDate": "20260525", "calEndDate": "20260722"}, {"id": "sch-65", "school": "德明財經科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "05/25-07/23", "docDeadline": "2026/7/23", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/13QqaVFaBREnPtC-nBvszI91w0fekeNGs/view?usp=sharing", "calStartDate": "20260525", "calEndDate": "20260723"}, {"id": "sch-66", "school": "明新科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "05/26-07/08", "docDeadline": "2026/7/8", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1SasQpcJ4E1iUnbBzobQ7CiN8BxE4sZrD/view?usp=sharing", "calStartDate": "20260526", "calEndDate": "20260708"}, {"id": "sch-67", "school": "大葉大學", "subName": "", "type": "私立", "system": "一般大學", "region": "中部", "regPeriod": "05/27-07/13", "docDeadline": "2026/7/13", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1YI7nkQdwXmSjtJ5RlgRJTYwS60Q6wgaa/view?usp=sharing", "calStartDate": "20260527", "calEndDate": "20260713"}, {"id": "sch-68", "school": "明志科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "05/11-06/30", "docDeadline": "2026/6/30", "examDate": "7/10(週五)", "officialUrl": "https://drive.google.com/file/d/1FgAu5eIz7hKFJIefA2Wx2YoRqkaKQaqX/view?usp=sharing", "calStartDate": "20260511", "calEndDate": "20260630"}, {"id": "sch-69", "school": "樹德科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "05/27-07/15", "docDeadline": "2026/7/15", "examDate": "7/25(週六)", "officialUrl": "https://drive.google.com/file/d/1_KpcN5oFqJqg5pJRK5SEQ9hlNhf4_nQR/view?usp=sharing", "calStartDate": "20260527", "calEndDate": "20260715"}, {"id": "sch-70", "school": "南亞技術學院", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "06/01-08/07", "docDeadline": "2026/8/7", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/18JHjuBlauBehJeNF8fhazJv3BleFri5F/view?usp=sharing", "calStartDate": "20260601", "calEndDate": "20260807"}, {"id": "sch-71", "school": "台北科技大學", "subName": "", "type": "公立", "system": "科技大學", "region": "北部", "regPeriod": "06/02-06/15", "docDeadline": "2026/6/16", "examDate": "7/2(週四)", "officialUrl": "https://drive.google.com/file/d/11wAG2S5oXK09Pyb5FOSiQjyyVnqZbPat/view?usp=drive_link", "calStartDate": "20260602", "calEndDate": "20260615"}, {"id": "sch-72", "school": "逢甲大學", "subName": "", "type": "私立", "system": "一般大學", "region": "中部", "regPeriod": "05/28-07/01", "docDeadline": "2026/7/2", "examDate": "7/14(週二)", "officialUrl": "https://drive.google.com/file/d/1zW_Wz-B9bBRwLZ6n2MPyw-DDlJ5XPxth/view?usp=drive_link", "calStartDate": "20260528", "calEndDate": "20260701"}, {"id": "sch-73", "school": "元培醫事科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "06/01-07/20", "docDeadline": "2026/7/20", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1Sboyni5H2PoPOECbHr2WKpULRJSVYhbq/view?usp=drive_link", "calStartDate": "20260601", "calEndDate": "20260720"}, {"id": "sch-74", "school": "開南大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "06/01-07/24", "docDeadline": "2026/7/24", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1pE2MPnzwtLZiYZ9ZG_8sSsyvrFX4ZkzP/view?usp=drive_link", "calStartDate": "20260601", "calEndDate": "20260724"}, {"id": "sch-75", "school": "育達科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "中部", "regPeriod": "06/05-07/10", "docDeadline": "2026/7/10", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1nHhHYKqcoY4_Ver3TecDqtilBuBSYvBt/view?usp=drive_link", "calStartDate": "20260605", "calEndDate": "20260710"}, {"id": "sch-76", "school": "台北城市科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "06/01-07/13", "docDeadline": "2026/7/13", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/15q_qMOaj40UHyikhgF7TApB1d6yNQIuO/view?usp=sharing", "calStartDate": "20260601", "calEndDate": "20260713"}, {"id": "sch-77", "school": "台中教育大學", "subName": "", "type": "公立", "system": "師範大學", "region": "中部", "regPeriod": "06/01-06/15", "docDeadline": "2026/6/15", "examDate": "筆試：06/30 / 面試：06/26、30", "officialUrl": "https://drive.google.com/file/d/1eP_LgZY8uug98eaWsHpPidCEHPP4K5xx/view?usp=sharing", "calStartDate": "20260601", "calEndDate": "20260615"}, {"id": "sch-78", "school": "東海大學", "subName": "", "type": "私立", "system": "一般大學", "region": "中部", "regPeriod": "06/01-07/01", "docDeadline": "2026/7/2", "examDate": "7/11(週六)", "officialUrl": "https://drive.google.com/file/d/1gW8lq3aANNhMlXXjgKgcjsTsvWvohTv2/view?usp=drive_link", "calStartDate": "20260601", "calEndDate": "20260701"}, {"id": "sch-79", "school": "台北市立大學", "subName": "", "type": "公立", "system": "一般大學", "region": "北部", "regPeriod": "06/01-06/08", "docDeadline": "2026/6/8", "examDate": "6/27(週六)", "officialUrl": "https://drive.google.com/file/d/1RtOx_2ueAhjAYzu2pGv52wA5BIkomISt/view?usp=sharing", "calStartDate": "20260601", "calEndDate": "20260608"}, {"id": "sch-80", "school": "嘉南藥理大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "06/01-07/03", "docDeadline": "20226/7/3", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1jAPtj_D9igUJ1ILeoCItG6TL41MtkJ8F/view?usp=sharing", "calStartDate": "20260601", "calEndDate": "20260703"}, {"id": "sch-81", "school": "淡江大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "06/01-06/16", "docDeadline": "2026/6/16", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/17GVH-BK0GtPwpsa4cWt8Sz9m5s2lBxHp/view?usp=sharing", "calStartDate": "20260601", "calEndDate": "20260616"}, {"id": "sch-82", "school": "崑山科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "05/25-06/26", "docDeadline": "2026/6/26", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1-ViSucPbVZlvhckQdQ-XQf0HU7L11ikN/view?usp=drive_link", "calStartDate": "20260525", "calEndDate": "20260626"}, {"id": "sch-83", "school": "澎湖科技大學", "subName": "", "type": "公立", "system": "科技大學", "region": "南部", "regPeriod": "05/15-06/22", "docDeadline": "2026/6/22", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1nrduhnJ6HpOQTQqgKmmb-mUEw73XQe4N/view?usp=drive_link", "calStartDate": "20260515", "calEndDate": "20260622"}, {"id": "sch-84", "school": "宏國德霖科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "06/01-07/15", "docDeadline": "2026/7/15", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/13x35Lem3eGZjiBwiSx76wlxvKrxQXJAc/view?usp=sharing", "calStartDate": "20260601", "calEndDate": "20260715"}, {"id": "sch-85", "school": "台灣藝術大學", "subName": "", "type": "公立", "system": "一般大學", "region": "北部", "regPeriod": "06/04-06/11", "docDeadline": "2026/6/11", "examDate": "7/9(週四)", "officialUrl": "https://drive.google.com/file/d/1wIUSvY3yyrfXprLoSaIWRc0YKmcGTnvk/view?usp=sharing", "calStartDate": "20260604", "calEndDate": "20260611"}, {"id": "sch-86", "school": "台東大學", "subName": "", "type": "公立", "system": "一般大學", "region": "東部", "regPeriod": "06/08-07/06", "docDeadline": "2026/7/6", "examDate": "7/18(週六)", "officialUrl": "https://drive.google.com/file/d/1apqhMnLcPjNzEvFVacD8brm85RSmuWMH/view?usp=sharing", "calStartDate": "20260608", "calEndDate": "20260706"}, {"id": "sch-87", "school": "嘉義大學", "subName": "", "type": "公立", "system": "一般大學", "region": "南部", "regPeriod": "06/08-06/24", "docDeadline": "2026/6/26", "examDate": "7/18(週六)", "officialUrl": "https://drive.google.com/file/d/10jvOLAiwEeoQEwBWCws-Jf1p4Pu3HQp2/view?usp=sharing", "calStartDate": "20260608", "calEndDate": "20260624"}, {"id": "sch-88", "school": "萬能科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "06/08-08/13", "docDeadline": "2026/8/13", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1OphwIvpskvepro7ReoVBhT5w03hndlDE/view?usp=sharing", "calStartDate": "20260608", "calEndDate": "20260813"}, {"id": "sch-89", "school": "大同大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "06/08-07/06", "docDeadline": "2026/7/6", "examDate": "7/9(週四)", "officialUrl": "https://drive.google.com/file/d/1cg3cTdFPuD_uwAc1b_OFoGSDnjZqqjva/view?usp=sharing", "calStartDate": "20260608", "calEndDate": "20260706"}, {"id": "sch-90", "school": "長榮大學", "subName": "", "type": "私立", "system": "一般大學", "region": "南部", "regPeriod": "06/08-07/08", "docDeadline": "2026/7/8", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1V_qt6NkQoov3wxJimHpM-4Dncyd9eKsA/view?usp=sharing", "calStartDate": "20260608", "calEndDate": "20260708"}, {"id": "sch-91", "school": "中信科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "05/25-08/07", "docDeadline": "2026/8/7", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/13CuGsz2qzy1-cyVSMZ5GSOQ8TMx0Zao9/view?usp=sharing", "calStartDate": "20260525", "calEndDate": "20260807"}, {"id": "sch-92", "school": "亞洲大學", "subName": "", "type": "私立", "system": "一般大學", "region": "中部", "regPeriod": "06/09-06/30", "docDeadline": "2026/7/1", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/131PiV_ZdZ5mthVdexyiYoScFflzCFj3y/view?usp=sharing", "calStartDate": "20260609", "calEndDate": "20260630"}, {"id": "sch-93", "school": "南台科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "06/09-07/03", "docDeadline": "2026/7/3", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1zcypXBH2bQ3Y-rVCavQJEa9_QA_8ND_P/view?usp=sharing", "calStartDate": "20260609", "calEndDate": "20260703"}, {"id": "sch-94", "school": "屏東科技大學", "subName": "", "type": "公立", "system": "科技大學", "region": "南部", "regPeriod": "06/05-06/16", "docDeadline": "2026/6/16", "examDate": "6/27(週六)", "officialUrl": "https://drive.google.com/file/d/1LyAuuXfMcFzXqu8ch3QiEzllQWJiFcC-/view?usp=sharing", "calStartDate": "20260605", "calEndDate": "20260616"}, {"id": "sch-95", "school": "中華醫事科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "06/04-07/07", "docDeadline": "2026/7/7", "examDate": "7/16(週四)", "officialUrl": "https://drive.google.com/file/d/1GEDsmESGjdfV7eFfMtmNLeArSZvdQ_y3/view?usp=sharing", "calStartDate": "20260604", "calEndDate": "20260707"}, {"id": "sch-96", "school": "弘光科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "中部", "regPeriod": "06/10-07/07", "docDeadline": "2026/7/7", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1WqPGyMmd4pkG2a-dVqsmCeUVlU4hi1jy/view?usp=sharing", "calStartDate": "20260610", "calEndDate": "20260707"}, {"id": "sch-97", "school": "中國文化大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "06/16-07/16", "docDeadline": "2026/7/16", "examDate": "7/22(週三)", "officialUrl": "https://drive.google.com/file/d/1zO2NZK3pZWZsKayfzlm7U9yJBIb2lNG0/view?usp=sharing", "calStartDate": "20260616", "calEndDate": "20260716"}, {"id": "sch-98", "school": "文藻外語大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "06/11-07/14", "docDeadline": "2026/7/15", "examDate": "7/23(週四)", "officialUrl": "https://drive.google.com/file/d/1eoRofKGIGAiGxUQWA9siGM4wzDI2VKZf/view?usp=sharing", "calStartDate": "20260611", "calEndDate": "20260714"}, {"id": "sch-99", "school": "大仁科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "06/01-07/03", "docDeadline": "2026/7/3", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1NcI6s8Xvx7viw4aPe0FKhc1tOVgl_ARy/view?usp=sharing", "calStartDate": "20260601", "calEndDate": "20260703"}, {"id": "sch-100", "school": "真理大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "06/12-06/30", "docDeadline": "2026/6/30", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1IZ1VQAt7qnD2I2a8EEYfiTVtaazbrhRo/view?usp=sharing", "calStartDate": "20260612", "calEndDate": "20260630"}, {"id": "sch-101", "school": "聯合大學", "subName": "", "type": "公立", "system": "一般大學", "region": "中部", "regPeriod": "06/10-06/24", "docDeadline": "2026/6/25", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1DH4t5X27r4z21wBMGns0ENbPw3vYi7c1/view?usp=sharing", "calStartDate": "20260610", "calEndDate": "20260624"}, {"id": "sch-102", "school": "玄奘大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "06/15-07/14", "docDeadline": "2026/7/14", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1DwYfNq2BgqKthruXqDSrUYn1Una92ORX/view?usp=sharing", "calStartDate": "20260615", "calEndDate": "20260714"}, {"id": "sch-103", "school": "台中科技大學", "subName": "", "type": "公立", "system": "科技大學", "region": "中部", "regPeriod": "06/12-06/25", "docDeadline": "2026/6/26", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1T3SnYCJdF1poqaiXV0dMIZO6TWUAabqN/view?usp=sharing", "calStartDate": "20260612", "calEndDate": "20260625"}, {"id": "sch-104", "school": "金門大學", "subName": "", "type": "公立", "system": "一般大學", "region": "外島", "regPeriod": "06/15-07/03", "docDeadline": "2026/7/3", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1weKJHxrQyifjvvVT9WSJVIlCXAd2rC37/view?usp=sharing", "calStartDate": "20260615", "calEndDate": "20260703"}, {"id": "sch-105", "school": "吳鳳科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "07/06-07/21", "docDeadline": "2026/7/21", "examDate": "7/23(週四)", "officialUrl": "https://drive.google.com/file/d/1vtAsU9j18LI_pu1PWkIb93G8638oBAZP/view?usp=sharing", "calStartDate": "20260706", "calEndDate": "20260721"}, {"id": "sch-106", "school": "中原大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "06/18-07/01", "docDeadline": "2026/7/1", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1JkaaovSFgpJMf7vsFW8LntBWUSpYnFP-/view?usp=sharing", "calStartDate": "20260618", "calEndDate": "20260701"}, {"id": "sch-107", "school": "龍華科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "06/17-07/10", "docDeadline": "2026/7/10", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1_H2vYyZsdtd1pp5A_omWRJkKYvE-XoIc/view?usp=sharing", "calStartDate": "20260617", "calEndDate": "20260710"}, {"id": "sch-108", "school": "崇右影藝科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "06/17-07/19", "docDeadline": "2026/7/19", "examDate": "7/24(週五)", "officialUrl": "https://drive.google.com/file/d/1xgtT2HRL2I0vHlvgl7yusChzzxtOIqnk/view?usp=sharing", "calStartDate": "20260617", "calEndDate": "20260719"}, {"id": "sch-109", "school": "實踐大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "06/18-07/13", "docDeadline": "2026/7/13", "examDate": "7/23(週四)", "officialUrl": "https://drive.google.com/file/d/1PE_XFitjW1l3EYCGRKMcMaT0HITBVDi0/view?usp=sharing", "calStartDate": "20260618", "calEndDate": "20260713"}, {"id": "sch-110", "school": "台北商業大學", "subName": "", "type": "公立", "system": "科技大學", "region": "北部", "regPeriod": "06/18-07/03", "docDeadline": "2026/7/3", "examDate": "筆試：07/18 / 面試：07/18、20", "officialUrl": "https://drive.google.com/file/d/1OCaAr6dMmadz0rw1Thy31Vi0o49hqlyu/view?usp=sharing", "calStartDate": "20260618", "calEndDate": "20260703"}, {"id": "sch-111", "school": "實踐大學", "subName": "", "type": "私立", "system": "一般大學", "region": "南部", "regPeriod": "06/18-08/04", "docDeadline": "2026/8/4", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1BAjCS1Jh41Y7oNNRbzTmTJi68CEzMO6h/view?usp=sharing", "calStartDate": "20260618", "calEndDate": "20260804"}, {"id": "sch-112", "school": "敏實科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "06/15-08/06", "docDeadline": "2026/8/6", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1GmhPJL561REXBTNgUeoRTd0-0EOmacxm/view?usp=sharing", "calStartDate": "20260615", "calEndDate": "20260806"}, {"id": "sch-113", "school": "中華科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "06/22-07/30", "docDeadline": "2026/7/30", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/18mibnCJxLHXgk51wC0cLTZ2sQVfsqLtu/view?usp=sharing", "calStartDate": "20260622", "calEndDate": "20260730"}, {"id": "sch-114", "school": "美和科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "06/03-07/17", "docDeadline": "2026/7/17", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1Uj_1EYjRqtwEF4WzZlchLFOkZZujbbg4/view?usp=sharing", "calStartDate": "20260603", "calEndDate": "20260717"}, {"id": "sch-115", "school": "南華大學", "subName": "", "type": "私立", "system": "一般大學", "region": "南部", "regPeriod": "06/23-07/15", "docDeadline": "2026/7/15", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1lTE7qs1VVYhRbhEUrmgsLPf6Tsy4vt3z/view?usp=sharing", "calStartDate": "20260623", "calEndDate": "20260715"}, {"id": "sch-116", "school": "正修科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "06/15-08/14", "docDeadline": "2026/8/14", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/18sV2UgvJ5S5Z2xNBUOUqel23JkqZQVja/view?usp=sharing", "calStartDate": "20260615", "calEndDate": "20260814"}, {"id": "sch-117", "school": "康寧大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "06/17-07/31", "docDeadline": "2026/7/31", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1-InbhJWUKFW-lrIkwRmMrap-rXt-HELg/view?usp=sharing", "calStartDate": "20260617", "calEndDate": "20260731"}, {"id": "sch-118", "school": "聖約翰科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "未公告", "docDeadline": "無", "examDate": "無", "officialUrl": "", "calStartDate": "20260501", "calEndDate": "20260515"}, {"id": "sch-119", "school": "中華大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "經教育部核定預定於2026年2月1日停招", "docDeadline": "無", "examDate": "無", "officialUrl": "", "calStartDate": "20260501", "calEndDate": "20260515"}, {"id": "sch-120", "school": "大同技術學院", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "2024年8月1日起停辦", "docDeadline": "無", "examDate": "無", "officialUrl": "", "calStartDate": "20260501", "calEndDate": "20260515"}, {"id": "sch-121", "school": "修平科技大學*", "subName": "", "type": "私立", "system": "科技大學", "region": "停辦", "regPeriod": "停辦", "docDeadline": "無", "examDate": "無", "officialUrl": "", "calStartDate": "20260501", "calEndDate": "20260515"}, {"id": "sch-122", "school": "明道大學", "subName": "", "type": "私立", "system": "一般大學", "region": "停辦", "regPeriod": "2024年7月31日停辦", "docDeadline": "無", "examDate": "無", "officialUrl": "", "calStartDate": "20260501", "calEndDate": "20260515"}, {"id": "sch-123", "school": "環球科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "停辦", "regPeriod": "2024年7月31日正式退場停辦", "docDeadline": "無", "examDate": "無", "officialUrl": "", "calStartDate": "20260501", "calEndDate": "20260515"}, {"id": "sch-124", "school": "華夏科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "停辦", "regPeriod": "2023年停招", "docDeadline": "無", "examDate": "無", "officialUrl": "", "calStartDate": "20260501", "calEndDate": "20260515"}, {"id": "sch-125", "school": "東方設計大學", "subName": "", "type": "私立", "system": "科技大學", "region": "停辦", "regPeriod": "2023年停招", "docDeadline": "無", "examDate": "無", "officialUrl": "", "calStartDate": "20260501", "calEndDate": "20260515"}, {"id": "sch-126", "school": "大漢技術學院", "subName": "", "type": "私立", "system": "科技大學", "region": "停辦", "regPeriod": "2024年停招", "docDeadline": "無", "examDate": "無", "officialUrl": "", "calStartDate": "20260501", "calEndDate": "20260515"}];
+    const brochureData2026 = [{"id": "sch-0", "school": "台北大學", "subName": "", "type": "公立", "system": "一般大學", "region": "北部", "regPeriod": "04/01-04/13", "docDeadline": "2026/4/13", "examDate": "6/20(週六)", "officialUrl": "https://drive.google.com/file/d/1w-dQde9EBgPuBuXTtrVWurOJyWf3RBiM/view?usp=sharing", "calStartDate": "20260401", "calEndDate": "20260413"}, {"id": "sch-1", "school": "健行科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "05/20-07/15", "docDeadline": "2026/7/15", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1I2ioNN_oBnLzGlLehA2_8RzkxzfCZaJw/view?usp=sharing", "calStartDate": "20260520", "calEndDate": "20260715"}, {"id": "sch-2", "school": "世新大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "04/20-05/27", "docDeadline": "2026/5/27", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/10jsBZS3wC_c36fRCgNTJk1hKIED6z2gk/view?usp=sharing", "calStartDate": "20260420", "calEndDate": "20260527"}, {"id": "sch-3", "school": "中國科技大學(台北校區)", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "04/27-08/05", "docDeadline": "2026/8/5", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1QYnY0Svof5iX_SbodwEIyUOViwJfPxWC/view?usp=sharing", "calStartDate": "20260427", "calEndDate": "20260805"}, {"id": "sch-4", "school": "景文科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "04/14-07/30", "docDeadline": "2026/7/30", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1bEaHYDhX3nsWxRT4L3H4_rUL2fN5RrUK/view?usp=sharing", "calStartDate": "20260414", "calEndDate": "20260730"}, {"id": "sch-5", "school": "靜宜大學(大三)", "subName": "", "type": "私立", "system": "一般大學", "region": "中部", "regPeriod": "04/20-05/11", "docDeadline": "2026/5/11", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1STWYvXUyBwroksGAxjy4GOoa4hXxYW6W/view?usp=sharing", "calStartDate": "20260420", "calEndDate": "20260511"}, {"id": "sch-6", "school": "私醫聯招", "subName": "中山醫 / 中國醫 / 長庚 / 高醫 / 慈濟 / 台北醫", "type": "私立", "system": "一般大學", "region": "全國聯招", "regPeriod": "06/01-06/08", "docDeadline": "無", "examDate": "8/1(週六)", "officialUrl": "https://drive.google.com/file/d/1NYfMHnlz08NniqgK-vCtcpMjYNuyarRw/view?usp=drive_link", "calStartDate": "20260601", "calEndDate": "20260608"}, {"id": "sch-7", "school": "華梵大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "04/21-07/07", "docDeadline": "2026/7/7", "examDate": "7/11(週六)", "officialUrl": "https://drive.google.com/file/d/1ZGFtyfY7gxTEI57oysqI3eKlAResuXQk/view?usp=drive_link", "calStartDate": "20260421", "calEndDate": "20260707"}, {"id": "sch-8", "school": "中國科技大學(新竹校區)", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "04/27-08/05", "docDeadline": "2026/8/5", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1XP1LKCYYc2W0C46OGng5-UhchZOEj44v/view?usp=sharing", "calStartDate": "20260427", "calEndDate": "20260805"}, {"id": "sch-9", "school": "政治大學", "subName": "", "type": "公立", "system": "一般大學", "region": "北部", "regPeriod": "05/07-05/13", "docDeadline": "2026/5/13", "examDate": "7/1(週三)", "officialUrl": "https://drive.google.com/file/d/1xFf4XUZ6kjuRVqXnzHMa0RZ2Th5Cn-gr/view?usp=sharing", "calStartDate": "20260507", "calEndDate": "20260513"}, {"id": "sch-10", "school": "醒吾科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "04/21-07/28", "docDeadline": "2026/7/28", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1k-KpdTS2-3o2_YJ7HrQykGf0G2_QJ4A4/view?usp=sharing", "calStartDate": "20260421", "calEndDate": "20260728"}, {"id": "sch-11", "school": "勤益科技大學", "subName": "", "type": "公立", "system": "科技大學", "region": "中部", "regPeriod": "04/28-07/07", "docDeadline": "2026/7/8", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1cx1t3ZABpBzt0g2RCOAmqwAVTYpRCI8M/view?usp=sharing", "calStartDate": "20260428", "calEndDate": "20260707"}, {"id": "sch-12", "school": "高雄大學", "subName": "", "type": "公立", "system": "一般大學", "region": "南部", "regPeriod": "04/29-05/21", "docDeadline": "2026/5/21", "examDate": "6/30(週二)", "officialUrl": "https://drive.google.com/file/d/1Okb4OTGe39PbC6kLdqeaZ0d-miSw5Vep/view?usp=sharing", "calStartDate": "20260429", "calEndDate": "20260521"}, {"id": "sch-13", "school": "高雄大學--運動競技學系", "subName": "", "type": "公立", "system": "一般大學", "region": "南部", "regPeriod": "04/29-05/21", "docDeadline": "2026/5/21", "examDate": "6/30(週二)", "officialUrl": "https://drive.google.com/file/d/13uWcdQn5qgVwpTIinAktkg5bswVYqIX0/view?usp=sharing", "calStartDate": "20260429", "calEndDate": "20260521"}, {"id": "sch-14", "school": "高雄科技大學", "subName": "", "type": "公立", "system": "科技大學", "region": "南部", "regPeriod": "06/01-06/26", "docDeadline": "2026/6/26", "examDate": "7/9(週四)", "officialUrl": "https://drive.google.com/file/d/10pMmdjauOl9khR-sr6cjGyjeqC4e-Td7/view?usp=sharing", "calStartDate": "20260601", "calEndDate": "20260626"}, {"id": "sch-15", "school": "台南大學", "subName": "", "type": "公立", "system": "一般大學", "region": "南部", "regPeriod": "04/29-05/25", "docDeadline": "2026/5/25", "examDate": "6/30(週二)", "officialUrl": "https://drive.google.com/file/d/1j8i8ElZ34BCUrRhhu0bBsytg9y-IoIXP/view?usp=drive_link", "calStartDate": "20260429", "calEndDate": "20260525"}, {"id": "sch-16", "school": "台北藝術大學", "subName": "", "type": "公立", "system": "一般大學", "region": "北部", "regPeriod": "05/04-05/08", "docDeadline": "2026/6/1", "examDate": "6/29(週一)", "officialUrl": "https://drive.google.com/file/d/1Lr0wY-uf_sOYEeWpN4O0Xv5hRoqNMNIF/view?usp=sharing", "calStartDate": "20260504", "calEndDate": "20260508"}, {"id": "sch-17", "school": "東南科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "05/04-07/08", "docDeadline": "2026/7/8", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1SDBJkXuOztjhEIuVXou-AY18yv79Rp_P/view?usp=sharing", "calStartDate": "20260504", "calEndDate": "20260708"}, {"id": "sch-18", "school": "台灣大學", "subName": "", "type": "公立", "system": "一般大學", "region": "北部", "regPeriod": "05/05-05/14", "docDeadline": "2026/5/15", "examDate": "6/27(週六)", "officialUrl": "https://drive.google.com/file/d/1-RnEjYJKNLfU1kIo6aTaH3OdxsflpVwe/view?usp=sharing", "calStartDate": "20260505", "calEndDate": "20260514"}, {"id": "sch-19", "school": "台灣師範大學", "subName": "", "type": "公立", "system": "師範大學", "region": "北部", "regPeriod": "05/05-05/14", "docDeadline": "2026/5/14", "examDate": "6/13(週六)", "officialUrl": "https://drive.google.com/file/d/1YJ7INCgDJJ5yZBibImVk4IzccZzQnO7O/view?usp=sharing", "calStartDate": "20260505", "calEndDate": "20260514"}, {"id": "sch-20", "school": "中信金融管理學院", "subName": "", "type": "私立", "system": "一般大學", "region": "南部", "regPeriod": "05/11-06/12", "docDeadline": "2026/6/12", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1dtej4oZDSj4Dx3iPTn8RLJDDInmrpVUd/view?usp=sharing", "calStartDate": "20260511", "calEndDate": "20260612"}, {"id": "sch-21", "school": "東華大學", "subName": "", "type": "公立", "system": "一般大學", "region": "東部", "regPeriod": "05/18-05/25", "docDeadline": "2026/6/10", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1A9juBzzYDFV1Eok_QazB2E3IYfDbkkaG/view?usp=sharing", "calStartDate": "20260518", "calEndDate": "20260525"}, {"id": "sch-22", "school": "嶺東科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "中部", "regPeriod": "05/11-07/17", "docDeadline": "2026/7/17", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1nxZT5XmO-ZKIgP9NUNYm2HgJajdvlBrY/view?usp=sharing", "calStartDate": "20260511", "calEndDate": "20260717"}, {"id": "sch-23", "school": "台綜大轉學考", "subName": "成功 / 中山 / 中興 / 中正", "type": "公立", "system": "一般大學", "region": "全國聯招", "regPeriod": "05/05-05/14", "docDeadline": "2026/5/13", "examDate": "7/21(週二)", "officialUrl": "https://drive.google.com/file/d/1I9oXjQ_kS-i57xD-E7xidFlkXaeM4Geq/view?usp=sharing", "calStartDate": "20260505", "calEndDate": "20260514"}, {"id": "sch-24", "school": "台北護理健康大學", "subName": "", "type": "公立", "system": "科技大學", "region": "北部", "regPeriod": "05/11-06/05", "docDeadline": "2026/6/4", "examDate": "6/30(週二)", "officialUrl": "https://drive.google.com/file/d/13KD0A7rnGDTTTchq8ANsHhmsAKuJVdXZ/view?usp=sharing", "calStartDate": "20260511", "calEndDate": "20260605"}, {"id": "sch-25", "school": "東吳大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "05/11-06/02", "docDeadline": "2026/6/2", "examDate": "6/28(週日)", "officialUrl": "https://drive.google.com/file/d/1ZPQog-Mr43AadVrNFl1CS7EdderyLnhv/view?usp=sharing", "calStartDate": "20260511", "calEndDate": "20260602"}, {"id": "sch-26", "school": "台灣海洋大學", "subName": "", "type": "公立", "system": "一般大學", "region": "北部", "regPeriod": "05/08-06/08", "docDeadline": "2026/6/8", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/13RS1x4cbmxWE4ZmwssdLoBCwQdHLlOOJ/view?usp=sharing", "calStartDate": "20260508", "calEndDate": "20260608"}, {"id": "sch-27", "school": "台灣科技大學", "subName": "", "type": "公立", "system": "科技大學", "region": "北部", "regPeriod": "05/21-05/27", "docDeadline": "2026/5/27", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1p0abzW5WR5JILhlL-UecCS6NQfeSSl-s/view?usp=sharing", "calStartDate": "20260521", "calEndDate": "20260527"}, {"id": "sch-28", "school": "輔仁大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "05/12-05/25", "docDeadline": "2026/5/25", "examDate": "6/23(週二)", "officialUrl": "https://drive.google.com/file/d/1a4GOybjqexIloA5jzytenjujRq4mY_mr/view?usp=sharing", "calStartDate": "20260512", "calEndDate": "20260525"}, {"id": "sch-29", "school": "台聯大轉學考", "subName": "清華 / 陽明交大 / 中央 / 政大", "type": "公立", "system": "一般大學", "region": "全國聯招", "regPeriod": "05/11-05/13", "docDeadline": "2026/5/14", "examDate": "6/27(週六)", "officialUrl": "https://drive.google.com/file/d/15JMsLh2OY0sYAiHg5e2CA3CMb9NfdI8E/view?usp=sharing", "calStartDate": "20260511", "calEndDate": "20260513"}, {"id": "sch-30", "school": "德育護理健康學院", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "05/14-07/31", "docDeadline": "2026/7/31", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1RsA8urGvgLc477BsfhoLResM58tRHCee/view?usp=sharing", "calStartDate": "20260514", "calEndDate": "20260731"}, {"id": "sch-31", "school": "陽明交通大學", "subName": "", "type": "公立", "system": "一般大學", "region": "北部", "regPeriod": "05/28-06/03", "docDeadline": "2026/6/3", "examDate": "07/12-17", "officialUrl": "https://drive.google.com/file/d/1VdDbOytQSOVMyf_BEPEcfJf7pUrOWHcf/view?usp=sharing", "calStartDate": "20260528", "calEndDate": "20260603"}, {"id": "sch-32", "school": "南開科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "中部", "regPeriod": "05/18-07/10", "docDeadline": "2026/7/10", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1p_gPrW5BzxbMbadl2EtsmZKZ8kJQCrXF/view?usp=sharing", "calStartDate": "20260518", "calEndDate": "20260710"}, {"id": "sch-33", "school": "彰化師範大學", "subName": "", "type": "公立", "system": "師範大學", "region": "中部", "regPeriod": "05/14-05/27", "docDeadline": "2026/5/28", "examDate": "6/29(週一)", "officialUrl": "https://drive.google.com/file/d/1KO-Dq-8ZUGLfO7uDjVU6NoYDDF6Ru47v/view?usp=sharing", "calStartDate": "20260514", "calEndDate": "20260527"}, {"id": "sch-34", "school": "高雄師範大學", "subName": "", "type": "公立", "system": "師範大學", "region": "南部", "regPeriod": "05/14-06/09", "docDeadline": "2026/6/10", "examDate": "7/6(週一)", "officialUrl": "https://drive.google.com/file/d/1WbSV0OiKRJDf_6FroRKm2eew3PjSS2ld/view?usp=sharing", "calStartDate": "20260514", "calEndDate": "20260609"}, {"id": "sch-35", "school": "建國科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "中部", "regPeriod": "05/14-07/29", "docDeadline": "2026/7/29", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1btFsiHw9kNtB3Dlf5gyS5kNKNpp1ERi9/view?usp=sharing", "calStartDate": "20260514", "calEndDate": "20260729"}, {"id": "sch-36", "school": "慈濟大學", "subName": "", "type": "私立", "system": "一般大學", "region": "東部", "regPeriod": "05/18-06/01", "docDeadline": "2026/6/1", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1mkQlZaN08Ki19OPObCT_quA2XpIJOMbV/view?usp=sharing", "calStartDate": "20260518", "calEndDate": "20260601"}, {"id": "sch-37", "school": "屏東大學", "subName": "", "type": "公立", "system": "一般大學", "region": "南部", "regPeriod": "05/18-06/01", "docDeadline": "2026/6/1", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1wdaKSG5ID2d0pmkUElwmIZmNhpIXV9og/view?usp=sharing", "calStartDate": "20260518", "calEndDate": "20260601"}, {"id": "sch-38", "school": "輔英科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "05/12-07/01", "docDeadline": "2026/7/1", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1ZM4yChDYf6zt5yDCgGemJ9gLXdfFS7Iz/view?usp=sharing", "calStartDate": "20260512", "calEndDate": "20260701"}, {"id": "sch-39", "school": "高雄餐旅大學", "subName": "", "type": "公立", "system": "科技大學", "region": "南部", "regPeriod": "05/19-06/02", "docDeadline": "2026/6/2", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/16KELalrrBrXExPxDvta7oPnUrvym3xo-/view?usp=sharing", "calStartDate": "20260519", "calEndDate": "20260602"}, {"id": "sch-40", "school": "虎尾科技大學", "subName": "", "type": "公立", "system": "科技大學", "region": "中部", "regPeriod": "06/09-06/22", "docDeadline": "2026/06/22", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1JnpVq2wbahKU24URoXT8gVvHyFSYSEhg/view?usp=sharing", "calStartDate": "20260609", "calEndDate": "20260622"}, {"id": "sch-41", "school": "台灣體育運動大學", "subName": "", "type": "公立", "system": "一般大學", "region": "中部", "regPeriod": "05/25-06/04", "docDeadline": "2026/6/4", "examDate": "6/27(週六)", "officialUrl": "https://drive.google.com/file/d/1nP5G2-F4-Mka-EvNY_9dyGfjtIBkwmQ5/view?usp=sharing", "calStartDate": "20260525", "calEndDate": "20260604"}, {"id": "sch-42", "school": "雲林科技大學", "subName": "", "type": "公立", "system": "科技大學", "region": "中部", "regPeriod": "05/25-07/07", "docDeadline": "2026/7/8", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1hz1ci8G7lGB3S77i-wR00Fqu0evd86gX/view?usp=sharing", "calStartDate": "20260525", "calEndDate": "20260707"}, {"id": "sch-43", "school": "台北海洋科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "05/18-07/15", "docDeadline": "2026/7/15", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1l5NPGHwCfi0GV-rBbkMm8Qm3nESLeY2g/view?usp=sharing", "calStartDate": "20260518", "calEndDate": "20260715"}, {"id": "sch-44", "school": "長庚科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "05/11-06/02", "docDeadline": "2026/6/2", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1mkoDp_wlLn9zlh60ci5qTil-raFCq8e-/view?usp=sharing", "calStartDate": "20260511", "calEndDate": "20260602"}, {"id": "sch-45", "school": "義守大學", "subName": "", "type": "私立", "system": "一般大學", "region": "南部", "regPeriod": "06/04-07/02", "docDeadline": "2026/7/2", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1Dto_abF736J1coY0qElooql-zF5BA4Si/view?usp=sharing", "calStartDate": "20260604", "calEndDate": "20260702"}, {"id": "sch-46", "school": "台鋼科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "05/07-08/14", "docDeadline": "2026/8/14", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1DLukWGgUzpNWPFlMX3uN1oehJJr40qb9/view?usp=sharing", "calStartDate": "20260507", "calEndDate": "20260814"}, {"id": "sch-47", "school": "暨南國際大學", "subName": "", "type": "公立", "system": "一般大學", "region": "中部", "regPeriod": "05/19-06/12", "docDeadline": "2026/6/12", "examDate": "6/24(週三)", "officialUrl": "https://drive.google.com/file/d/1xSHH-dkE2CcZcAGf-RgUwFFLaRsgDDWc/view?usp=sharing", "calStartDate": "20260519", "calEndDate": "20260612"}, {"id": "sch-48", "school": "台南應用科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "05/19-07/02", "docDeadline": "2026/7/2", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1Nze_Y_vQ1IBmTdjeXUFoHnhN4u51He_W/view?usp=sharing", "calStartDate": "20260519", "calEndDate": "20260702"}, {"id": "sch-49", "school": "台南藝術大學", "subName": "", "type": "公立", "system": "一般大學", "region": "南部", "regPeriod": "05/25-06/05", "docDeadline": "2026/6/5", "examDate": "7/11(週六)", "officialUrl": "https://drive.google.com/file/d/1zl9syTGZPU-FOBrqDZpslYwXvq4YOHjo/view?usp=sharing", "calStartDate": "20260525", "calEndDate": "20260605"}, {"id": "sch-50", "school": "朝陽科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "中部", "regPeriod": "05/27-07/09", "docDeadline": "2026/7/9", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1zjehMo3SLSeauYoIqvtjJjBOGSs0PpTh/view?usp=sharing", "calStartDate": "20260527", "calEndDate": "20260709"}, {"id": "sch-51", "school": "長庚大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "06/09-06/25", "docDeadline": "2026/6/28", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/17uPushRtQwXSriGbiaJ2KKvGgaHAQABR/view?usp=sharing", "calStartDate": "20260609", "calEndDate": "20260625"}, {"id": "sch-52", "school": "僑光科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "中部", "regPeriod": "05/20-07/10", "docDeadline": "2026/7/10", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1-61hdL7mewajQaGq_x7ZzUZFol7KRhYd/view?usp=sharing", "calStartDate": "20260520", "calEndDate": "20260710"}, {"id": "sch-53", "school": "宜蘭大學", "subName": "", "type": "公立", "system": "一般大學", "region": "北部", "regPeriod": "05/21-07/02", "docDeadline": "2026/7/2", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/18dXDW7R-fhmO8Tn1wlSTP_gHB3cy20XA/view?usp=sharing", "calStartDate": "20260521", "calEndDate": "20260702"}, {"id": "sch-54", "school": "銘傳大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "05/25-06/18", "docDeadline": "2026/6/30", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1Ra_o3JBQ7x6OxNzbzzWzUHmr_3XFlF6_/view?usp=sharing", "calStartDate": "20260525", "calEndDate": "20260618"}, {"id": "sch-55", "school": "黎明技術學院", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "05/20-07/08", "docDeadline": "2026/7/8", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1yRbhHSCaTJQaNkQ8jCll6xOsk4SHd4JV/view?usp=sharing", "calStartDate": "20260520", "calEndDate": "20260708"}, {"id": "sch-56", "school": "靜宜大學", "subName": "", "type": "私立", "system": "一般大學", "region": "中部", "regPeriod": "05/26-06/11", "docDeadline": "2026/6/11", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1-NNb235_VijKPB4v5BHTbrDRO4Fix9gS/view?usp=sharing", "calStartDate": "20260526", "calEndDate": "20260611"}, {"id": "sch-57", "school": "元智大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "06/01-06/22", "docDeadline": "2026/6/22", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1oH0FH8f5S1SRmtrc9AbWpkli-41I0WhX/view?usp=sharing", "calStartDate": "20260601", "calEndDate": "20260622"}, {"id": "sch-58", "school": "亞東科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "06/09-07/13", "docDeadline": "2026/7/13", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1WoQ2a2-U_JABjQXBuYgZrp3d-onoGm5T/view?usp=sharing", "calStartDate": "20260609", "calEndDate": "20260713"}, {"id": "sch-59", "school": "中台科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "中部", "regPeriod": "05/27-07/30", "docDeadline": "2026/7/30", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1f2is-wXQVeO5cRZECrqMli8pEs6ANTEg/view?usp=sharing", "calStartDate": "20260527", "calEndDate": "20260730"}, {"id": "sch-60", "school": "體育大學", "subName": "", "type": "公立", "system": "一般大學", "region": "北部", "regPeriod": "05/25-06/15", "docDeadline": "2026/6/16", "examDate": "6/27(週六)", "officialUrl": "https://drive.google.com/file/d/1zg-CugImF6CC3lTZgOQZp82cm9QWWAJt/view?usp=sharing", "calStartDate": "20260525", "calEndDate": "20260615"}, {"id": "sch-61", "school": "台北教育大學", "subName": "", "type": "公立", "system": "師範大學", "region": "北部", "regPeriod": "05/25-06/09", "docDeadline": "2026/6/9", "examDate": "06/29、30、07/01、02", "officialUrl": "https://drive.google.com/file/d/1UmHFK2k6UqzmHqkGBO_QFUe_xeDZQRND/view?usp=sharing", "calStartDate": "20260525", "calEndDate": "20260609"}, {"id": "sch-62", "school": "佛光大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "05/26-07/02", "docDeadline": "2026/7/2", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1RjVbV5gsFa4zHmnQF2wpa-F_nf89hko5/view?usp=sharing", "calStartDate": "20260526", "calEndDate": "20260702"}, {"id": "sch-63", "school": "馬偕醫學大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "05/26-06/16", "docDeadline": "2026/6/16", "examDate": "7/17(週五)", "officialUrl": "https://drive.google.com/file/d/1bXT9NodbqpFErZq1tw0btbXWgW8Mebfc/view?usp=sharing", "calStartDate": "20260526", "calEndDate": "20260616"}, {"id": "sch-64", "school": "致理科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "05/25-07/22", "docDeadline": "2026/7/22", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/16biFSRcVMctcpC2H0wGkcpHVYmYFsbf5/view?usp=sharing", "calStartDate": "20260525", "calEndDate": "20260722"}, {"id": "sch-65", "school": "德明財經科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "05/25-07/23", "docDeadline": "2026/7/23", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/13QqaVFaBREnPtC-nBvszI91w0fekeNGs/view?usp=sharing", "calStartDate": "20260525", "calEndDate": "20260723"}, {"id": "sch-66", "school": "明新科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "05/26-07/08", "docDeadline": "2026/7/8", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1SasQpcJ4E1iUnbBzobQ7CiN8BxE4sZrD/view?usp=sharing", "calStartDate": "20260526", "calEndDate": "20260708"}, {"id": "sch-67", "school": "大葉大學", "subName": "", "type": "私立", "system": "一般大學", "region": "中部", "regPeriod": "05/27-07/13", "docDeadline": "2026/7/13", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1YI7nkQdwXmSjtJ5RlgRJTYwS60Q6wgaa/view?usp=sharing", "calStartDate": "20260527", "calEndDate": "20260713"}, {"id": "sch-68", "school": "明志科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "05/11-06/30", "docDeadline": "2026/6/30", "examDate": "7/10(週五)", "officialUrl": "https://drive.google.com/file/d/1FgAu5eIz7hKFJIefA2Wx2YoRqkaKQaqX/view?usp=sharing", "calStartDate": "20260511", "calEndDate": "20260630"}, {"id": "sch-69", "school": "樹德科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "05/27-07/15", "docDeadline": "2026/7/15", "examDate": "7/25(週六)", "officialUrl": "https://drive.google.com/file/d/1_KpcN5oFqJqg5pJRK5SEQ9hlNhf4_nQR/view?usp=sharing", "calStartDate": "20260527", "calEndDate": "20260715"}, {"id": "sch-70", "school": "南亞技術學院", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "06/01-08/07", "docDeadline": "2026/8/7", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/18JHjuBlauBehJeNF8fhazJv3BleFri5F/view?usp=sharing", "calStartDate": "20260601", "calEndDate": "20260807"}, {"id": "sch-71", "school": "台北科技大學", "subName": "", "type": "公立", "system": "科技大學", "region": "北部", "regPeriod": "06/02-06/15", "docDeadline": "2026/6/16", "examDate": "7/2(週四)", "officialUrl": "https://drive.google.com/file/d/11wAG2S5oXK09Pyb5FOSiQjyyVnqZbPat/view?usp=drive_link", "calStartDate": "20260602", "calEndDate": "20260615"}, {"id": "sch-72", "school": "逢甲大學", "subName": "", "type": "私立", "system": "一般大學", "region": "中部", "regPeriod": "05/28-07/01", "docDeadline": "2026/7/2", "examDate": "7/14(週二)", "officialUrl": "https://drive.google.com/file/d/1zW_Wz-B9bBRwLZ6n2MPyw-DDlJ5XPxth/view?usp=drive_link", "calStartDate": "20260528", "calEndDate": "20260701"}, {"id": "sch-73", "school": "元培醫事科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "06/01-07/20", "docDeadline": "2026/7/20", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1Sboyni5H2PoPOECbHr2WKpULRJSVYhbq/view?usp=drive_link", "calStartDate": "20260601", "calEndDate": "20260720"}, {"id": "sch-74", "school": "開南大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "06/01-07/24", "docDeadline": "2026/7/24", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1pE2MPnzwtLZiYZ9ZG_8sSsyvrFX4ZkzP/view?usp=drive_link", "calStartDate": "20260601", "calEndDate": "20260724"}, {"id": "sch-75", "school": "育達科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "中部", "regPeriod": "06/05-07/10", "docDeadline": "2026/7/10", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1nHhHYKqcoY4_Ver3TecDqtilBuBSYvBt/view?usp=drive_link", "calStartDate": "20260605", "calEndDate": "20260710"}, {"id": "sch-76", "school": "台北城市科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "06/01-07/13", "docDeadline": "2026/7/13", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/15q_qMOaj40UHyikhgF7TApB1d6yNQIuO/view?usp=sharing", "calStartDate": "20260601", "calEndDate": "20260713"}, {"id": "sch-77", "school": "台中教育大學", "subName": "", "type": "公立", "system": "師範大學", "region": "中部", "regPeriod": "06/01-06/15", "docDeadline": "2026/6/15", "examDate": "筆試：06/30 / 面試：06/26、30", "officialUrl": "https://drive.google.com/file/d/1eP_LgZY8uug98eaWsHpPidCEHPP4K5xx/view?usp=sharing", "calStartDate": "20260601", "calEndDate": "20260615"}, {"id": "sch-78", "school": "東海大學", "subName": "", "type": "私立", "system": "一般大學", "region": "中部", "regPeriod": "06/01-07/01", "docDeadline": "2026/7/2", "examDate": "7/11(週六)", "officialUrl": "https://drive.google.com/file/d/1gW8lq3aANNhMlXXjgKgcjsTsvWvohTv2/view?usp=drive_link", "calStartDate": "20260601", "calEndDate": "20260701"}, {"id": "sch-79", "school": "台北市立大學", "subName": "", "type": "公立", "system": "一般大學", "region": "北部", "regPeriod": "06/01-06/08", "docDeadline": "2026/6/8", "examDate": "6/27(週六)", "officialUrl": "https://drive.google.com/file/d/1RtOx_2ueAhjAYzu2pGv52wA5BIkomISt/view?usp=sharing", "calStartDate": "20260601", "calEndDate": "20260608"}, {"id": "sch-80", "school": "嘉南藥理大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "06/01-07/03", "docDeadline": "2026/7/3", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1jAPtj_D9igUJ1ILeoCItG6TL41MtkJ8F/view?usp=sharing", "calStartDate": "20260601", "calEndDate": "20260703"}, {"id": "sch-81", "school": "淡江大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "06/01-06/16", "docDeadline": "2026/6/16", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/17GVH-BK0GtPwpsa4cWt8Sz9m5s2lBxHp/view?usp=sharing", "calStartDate": "20260601", "calEndDate": "20260616"}, {"id": "sch-82", "school": "崑山科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "05/25-06/26", "docDeadline": "2026/6/26", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1-ViSucPbVZlvhckQdQ-XQf0HU7L11ikN/view?usp=drive_link", "calStartDate": "20260525", "calEndDate": "20260626"}, {"id": "sch-83", "school": "澎湖科技大學", "subName": "", "type": "公立", "system": "科技大學", "region": "南部", "regPeriod": "05/15-06/22", "docDeadline": "2026/6/22", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1nrduhnJ6HpOQTQqgKmmb-mUEw73XQe4N/view?usp=drive_link", "calStartDate": "20260515", "calEndDate": "20260622"}, {"id": "sch-84", "school": "宏國德霖科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "06/01-07/15", "docDeadline": "2026/7/15", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/13x35Lem3eGZjiBwiSx76wlxvKrxQXJAc/view?usp=sharing", "calStartDate": "20260601", "calEndDate": "20260715"}, {"id": "sch-85", "school": "台灣藝術大學", "subName": "", "type": "公立", "system": "一般大學", "region": "北部", "regPeriod": "06/04-06/11", "docDeadline": "2026/6/11", "examDate": "7/9(週四)", "officialUrl": "https://drive.google.com/file/d/1wIUSvY3yyrfXprLoSaIWRc0YKmcGTnvk/view?usp=sharing", "calStartDate": "20260604", "calEndDate": "20260611"}, {"id": "sch-86", "school": "台東大學", "subName": "", "type": "公立", "system": "一般大學", "region": "東部", "regPeriod": "06/08-07/06", "docDeadline": "2026/7/6", "examDate": "7/18(週六)", "officialUrl": "https://drive.google.com/file/d/1apqhMnLcPjNzEvFVacD8brm85RSmuWMH/view?usp=sharing", "calStartDate": "20260608", "calEndDate": "20260706"}, {"id": "sch-87", "school": "嘉義大學", "subName": "", "type": "公立", "system": "一般大學", "region": "南部", "regPeriod": "06/08-06/24", "docDeadline": "2026/6/26", "examDate": "7/18(週六)", "officialUrl": "https://drive.google.com/file/d/10jvOLAiwEeoQEwBWCws-Jf1p4Pu3HQp2/view?usp=sharing", "calStartDate": "20260608", "calEndDate": "20260624"}, {"id": "sch-88", "school": "萬能科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "06/08-08/13", "docDeadline": "2026/8/13", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1OphwIvpskvepro7ReoVBhT5w03hndlDE/view?usp=sharing", "calStartDate": "20260608", "calEndDate": "20260813"}, {"id": "sch-89", "school": "大同大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "06/08-07/06", "docDeadline": "2026/7/6", "examDate": "7/9(週四)", "officialUrl": "https://drive.google.com/file/d/1cg3cTdFPuD_uwAc1b_OFoGSDnjZqqjva/view?usp=sharing", "calStartDate": "20260608", "calEndDate": "20260706"}, {"id": "sch-90", "school": "長榮大學", "subName": "", "type": "私立", "system": "一般大學", "region": "南部", "regPeriod": "06/08-07/08", "docDeadline": "2026/7/8", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1V_qt6NkQoov3wxJimHpM-4Dncyd9eKsA/view?usp=sharing", "calStartDate": "20260608", "calEndDate": "20260708"}, {"id": "sch-91", "school": "中信科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "05/25-08/07", "docDeadline": "2026/8/7", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/13CuGsz2qzy1-cyVSMZ5GSOQ8TMx0Zao9/view?usp=sharing", "calStartDate": "20260525", "calEndDate": "20260807"}, {"id": "sch-92", "school": "亞洲大學", "subName": "", "type": "私立", "system": "一般大學", "region": "中部", "regPeriod": "06/09-06/30", "docDeadline": "2026/7/1", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/131PiV_ZdZ5mthVdexyiYoScFflzCFj3y/view?usp=sharing", "calStartDate": "20260609", "calEndDate": "20260630"}, {"id": "sch-93", "school": "南台科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "06/09-07/03", "docDeadline": "2026/7/3", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1zcypXBH2bQ3Y-rVCavQJEa9_QA_8ND_P/view?usp=sharing", "calStartDate": "20260609", "calEndDate": "20260703"}, {"id": "sch-94", "school": "屏東科技大學", "subName": "", "type": "公立", "system": "科技大學", "region": "南部", "regPeriod": "06/05-06/16", "docDeadline": "2026/6/16", "examDate": "6/27(週六)", "officialUrl": "https://drive.google.com/file/d/1LyAuuXfMcFzXqu8ch3QiEzllQWJiFcC-/view?usp=sharing", "calStartDate": "20260605", "calEndDate": "20260616"}, {"id": "sch-95", "school": "中華醫事科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "06/04-07/07", "docDeadline": "2026/7/7", "examDate": "7/16(週四)", "officialUrl": "https://drive.google.com/file/d/1GEDsmESGjdfV7eFfMtmNLeArSZvdQ_y3/view?usp=sharing", "calStartDate": "20260604", "calEndDate": "20260707"}, {"id": "sch-96", "school": "弘光科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "中部", "regPeriod": "06/10-07/07", "docDeadline": "2026/7/7", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1WqPGyMmd4pkG2a-dVqsmCeUVlU4hi1jy/view?usp=sharing", "calStartDate": "20260610", "calEndDate": "20260707"}, {"id": "sch-97", "school": "中國文化大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "06/16-07/16", "docDeadline": "2026/7/16", "examDate": "7/22(週三)", "officialUrl": "https://drive.google.com/file/d/1zO2NZK3pZWZsKayfzlm7U9yJBIb2lNG0/view?usp=sharing", "calStartDate": "20260616", "calEndDate": "20260716"}, {"id": "sch-98", "school": "文藻外語大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "06/11-07/14", "docDeadline": "2026/7/15", "examDate": "7/23(週四)", "officialUrl": "https://drive.google.com/file/d/1eoRofKGIGAiGxUQWA9siGM4wzDI2VKZf/view?usp=sharing", "calStartDate": "20260611", "calEndDate": "20260714"}, {"id": "sch-99", "school": "大仁科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "06/01-07/03", "docDeadline": "2026/7/3", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1NcI6s8Xvx7viw4aPe0FKhc1tOVgl_ARy/view?usp=sharing", "calStartDate": "20260601", "calEndDate": "20260703"}, {"id": "sch-100", "school": "真理大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "06/12-06/30", "docDeadline": "2026/6/30", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1IZ1VQAt7qnD2I2a8EEYfiTVtaazbrhRo/view?usp=sharing", "calStartDate": "20260612", "calEndDate": "20260630"}, {"id": "sch-101", "school": "聯合大學", "subName": "", "type": "公立", "system": "一般大學", "region": "中部", "regPeriod": "06/10-06/24", "docDeadline": "2026/6/25", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1DH4t5X27r4z21wBMGns0ENbPw3vYi7c1/view?usp=sharing", "calStartDate": "20260610", "calEndDate": "20260624"}, {"id": "sch-102", "school": "玄奘大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "06/15-07/14", "docDeadline": "2026/7/14", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1DwYfNq2BgqKthruXqDSrUYn1Una92ORX/view?usp=sharing", "calStartDate": "20260615", "calEndDate": "20260714"}, {"id": "sch-103", "school": "台中科技大學", "subName": "", "type": "公立", "system": "科技大學", "region": "中部", "regPeriod": "06/12-06/25", "docDeadline": "2026/6/26", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1T3SnYCJdF1poqaiXV0dMIZO6TWUAabqN/view?usp=sharing", "calStartDate": "20260612", "calEndDate": "20260625"}, {"id": "sch-104", "school": "金門大學", "subName": "", "type": "公立", "system": "一般大學", "region": "外島", "regPeriod": "06/15-07/03", "docDeadline": "2026/7/3", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1weKJHxrQyifjvvVT9WSJVIlCXAd2rC37/view?usp=sharing", "calStartDate": "20260615", "calEndDate": "20260703"}, {"id": "sch-105", "school": "吳鳳科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "07/06-07/21", "docDeadline": "2026/7/21", "examDate": "7/23(週四)", "officialUrl": "https://drive.google.com/file/d/1vtAsU9j18LI_pu1PWkIb93G8638oBAZP/view?usp=sharing", "calStartDate": "20260706", "calEndDate": "20260721"}, {"id": "sch-106", "school": "中原大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "06/18-07/01", "docDeadline": "2026/7/1", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1JkaaovSFgpJMf7vsFW8LntBWUSpYnFP-/view?usp=sharing", "calStartDate": "20260618", "calEndDate": "20260701"}, {"id": "sch-107", "school": "龍華科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "06/17-07/10", "docDeadline": "2026/7/10", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1_H2vYyZsdtd1pp5A_omWRJkKYvE-XoIc/view?usp=sharing", "calStartDate": "20260617", "calEndDate": "20260710"}, {"id": "sch-108", "school": "崇右影藝科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "06/17-07/19", "docDeadline": "2026/7/19", "examDate": "7/24(週五)", "officialUrl": "https://drive.google.com/file/d/1xgtT2HRL2I0vHlvgl7yusChzzxtOIqnk/view?usp=sharing", "calStartDate": "20260617", "calEndDate": "20260719"}, {"id": "sch-109", "school": "實踐大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "06/18-07/13", "docDeadline": "2026/7/13", "examDate": "7/23(週四)", "officialUrl": "https://drive.google.com/file/d/1PE_XFitjW1l3EYCGRKMcMaT0HITBVDi0/view?usp=sharing", "calStartDate": "20260618", "calEndDate": "20260713"}, {"id": "sch-110", "school": "台北商業大學", "subName": "", "type": "公立", "system": "科技大學", "region": "北部", "regPeriod": "06/18-07/03", "docDeadline": "2026/7/3", "examDate": "筆試：07/18 / 面試：07/18、20", "officialUrl": "https://drive.google.com/file/d/1OCaAr6dMmadz0rw1Thy31Vi0o49hqlyu/view?usp=sharing", "calStartDate": "20260618", "calEndDate": "20260703"}, {"id": "sch-111", "school": "實踐大學", "subName": "", "type": "私立", "system": "一般大學", "region": "南部", "regPeriod": "06/18-08/04", "docDeadline": "2026/8/4", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1BAjCS1Jh41Y7oNNRbzTmTJi68CEzMO6h/view?usp=sharing", "calStartDate": "20260618", "calEndDate": "20260804"}, {"id": "sch-112", "school": "敏實科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "06/15-08/06", "docDeadline": "2026/8/6", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1GmhPJL561REXBTNgUeoRTd0-0EOmacxm/view?usp=sharing", "calStartDate": "20260615", "calEndDate": "20260806"}, {"id": "sch-113", "school": "中華科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "06/22-07/30", "docDeadline": "2026/7/30", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/18mibnCJxLHXgk51wC0cLTZ2sQVfsqLtu/view?usp=sharing", "calStartDate": "20260622", "calEndDate": "20260730"}, {"id": "sch-114", "school": "美和科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "06/03-07/17", "docDeadline": "2026/7/17", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1Uj_1EYjRqtwEF4WzZlchLFOkZZujbbg4/view?usp=sharing", "calStartDate": "20260603", "calEndDate": "20260717"}, {"id": "sch-115", "school": "南華大學", "subName": "", "type": "私立", "system": "一般大學", "region": "南部", "regPeriod": "06/23-07/15", "docDeadline": "2026/7/15", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1lTE7qs1VVYhRbhEUrmgsLPf6Tsy4vt3z/view?usp=sharing", "calStartDate": "20260623", "calEndDate": "20260715"}, {"id": "sch-116", "school": "正修科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "06/15-08/14", "docDeadline": "2026/8/14", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/18sV2UgvJ5S5Z2xNBUOUqel23JkqZQVja/view?usp=sharing", "calStartDate": "20260615", "calEndDate": "20260814"}, {"id": "sch-117", "school": "康寧大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "06/17-07/31", "docDeadline": "2026/7/31", "examDate": "無", "officialUrl": "https://drive.google.com/file/d/1-InbhJWUKFW-lrIkwRmMrap-rXt-HELg/view?usp=sharing", "calStartDate": "20260617", "calEndDate": "20260731"}, {"id": "sch-118", "school": "聖約翰科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "北部", "regPeriod": "未公告", "docDeadline": "無", "examDate": "無", "officialUrl": "", "calStartDate": "20260501", "calEndDate": "20260515"}, {"id": "sch-119", "school": "中華大學", "subName": "", "type": "私立", "system": "一般大學", "region": "北部", "regPeriod": "經教育部核定預定於2026年2月1日停招", "docDeadline": "無", "examDate": "無", "officialUrl": "", "calStartDate": "20260501", "calEndDate": "20260515"}, {"id": "sch-120", "school": "大同技術學院", "subName": "", "type": "私立", "system": "科技大學", "region": "南部", "regPeriod": "2024年8月1日起停辦", "docDeadline": "無", "examDate": "無", "officialUrl": "", "calStartDate": "20260501", "calEndDate": "20260515"}, {"id": "sch-121", "school": "修平科技大學*", "subName": "", "type": "私立", "system": "科技大學", "region": "停辦", "regPeriod": "停辦", "docDeadline": "無", "examDate": "無", "officialUrl": "", "calStartDate": "20260501", "calEndDate": "20260515"}, {"id": "sch-122", "school": "明道大學", "subName": "", "type": "私立", "system": "一般大學", "region": "停辦", "regPeriod": "2024年7月31日停辦", "docDeadline": "無", "examDate": "無", "officialUrl": "", "calStartDate": "20260501", "calEndDate": "20260515"}, {"id": "sch-123", "school": "環球科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "停辦", "regPeriod": "2024年7月31日正式退場停辦", "docDeadline": "無", "examDate": "無", "officialUrl": "", "calStartDate": "20260501", "calEndDate": "20260515"}, {"id": "sch-124", "school": "華夏科技大學", "subName": "", "type": "私立", "system": "科技大學", "region": "停辦", "regPeriod": "2023年停招", "docDeadline": "無", "examDate": "無", "officialUrl": "", "calStartDate": "20260501", "calEndDate": "20260515"}, {"id": "sch-125", "school": "東方設計大學", "subName": "", "type": "私立", "system": "科技大學", "region": "停辦", "regPeriod": "2023年停招", "docDeadline": "無", "examDate": "無", "officialUrl": "", "calStartDate": "20260501", "calEndDate": "20260515"}, {"id": "sch-126", "school": "大漢技術學院", "subName": "", "type": "私立", "system": "科技大學", "region": "停辦", "regPeriod": "2024年停招", "docDeadline": "無", "examDate": "無", "officialUrl": "", "calStartDate": "20260501", "calEndDate": "20260515"}];
 
     /* ====================================================
        B. 投考組合完整資料庫 (4,334 筆資料由後端注入)
@@ -657,6 +659,50 @@
     /* ====================================================
        C. 全域狀態
        ==================================================== */
+    /* 類科分類：資料沒有類科欄位，依學系名稱關鍵字判斷。由上而下，先符合者優先 */
+    const CATEGORY_RULES = [
+      ["其他／不分系", /不分系|大一大二/],
+      ["理學・生科・農資", /植物醫|寵物|食品安全|分子生物/],
+      ["資訊電機", /資訊工程|電機工程|電子工程|晶片/],
+      ["工程", /機械|土木工程/],
+      ["設計藝術", /音樂|雕塑|香粧/],
+      ["醫藥衛生", /醫學資訊|醫學系|中醫|牙醫|牙體|藥學|護理|治療|公共衛生|營養|視光|獸醫|醫學影像|放射|醫事|醫學檢驗|檢驗生物|呼吸|聽力|職能|長期照|照顧|照護|衛生福利|健康事業|健康產業|醫務|醫療|口腔|生物醫學(?!工程)|生醫(?!工程|科學與工程)|中藥|保健營養|助產/],
+      ["教育", /教育|幼兒|嬰幼|兒童|特殊教|學習|家庭/],
+      ["心理社工", /心理|諮商|社會工作|社工|社會福利|生死|老人|樂齡|銀髮/],
+      ["傳播媒體", /電影|傳播|新聞|廣告|廣播|影視|影像|公共關係|大眾傳/],
+      ["餐旅觀光休閒", /餐|旅|觀光|休閒|遊憩|廚|烘焙|飲|會展|運動|體育|競技|航空服務|空運|航空運務/],
+      ["法政", /法律|法政|法學|政治|行政|外交|國際事務|公共事務|犯罪|警|國際關係|大陸事務|政策|邊境/],
+      ["設計藝術", /設計|藝術|美術|音樂|舞蹈|戲劇|劇場|動畫|漫畫|書畫|工藝|表演|造型|造形|美容|美髮|時尚|服飾|服裝|建築|景觀|樂舞|攝影|演藝|化[妝粧]|遊戲/],
+      ["資訊電機", /資訊工程|資訊科學|電機|電子|電腦|通訊|通信|人工智慧|AI|半導體|晶片|光電|網路|軟體|資安|資訊安全|物聯網|大數據|資料科學|智慧科技|智慧計算|資訊科技|多媒體|數位內容|控制/],
+      ["商管財經", /財政|管理|經濟|金融|財務|財金|會計|企業|商|行銷|貿易|保險|統計|物流|流通|財稅|不動產|地政|土地|精算|經營|人力資源|勞工|勞動|事業|稅|運籌|運輸/],
+      ["外語", /外國語|外語|英語|英文|英美|英國|日本|日語|日文|韓|德|法國|法文|西班牙|俄|斯拉夫|土耳其|阿拉伯|東南亞|歐美|西洋|東方語|東亞語|翻譯|義大利/],
+      ["文史哲社會", /文學|語文|中文|國文|史|哲學|宗教|佛|人類|社會|民族|族群|地理|文化|人文|圖書|台灣|客家|東亞|華語|區域|城市|天主教/],
+      ["工程", /都市計|工程|機械|機電|土木|化工|材料|模具|車輛|航太|航空|船|營建|消防|安全|能源|空調|製造|自動化|紡織|纖維|測量|機器人|航海|航運|輪機/],
+      ["理學・生科・農資", /數學|數據|物理|化學|生物|生命|生化|科學|地球|地質|大氣|海洋|環境|農|園藝|森林|畜|動物|植物|昆蟲|食品|水產|漁|水土|土壤|寵物|自然|生態|永續|木|資源|微生物/]
+    ];
+    const categorize = dept => (CATEGORY_RULES.find(([, re]) => re.test(dept)) || ["其他／不分系"])[0];
+
+    const BTN_ON = "comb-filter-btn active py-1.5 px-2 rounded-lg text-xs font-medium border border-brand-500 bg-brand-50 text-brand-700 text-center";
+    const BTN_OFF = "comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center";
+    function renderCategoryButtons() {
+      const counts = {};
+      RAW_COMBINATIONS.forEach(r => { const c = categorize(r[4]); counts[c] = (counts[c] || 0) + 1; });
+      const names = [...new Set(CATEGORY_RULES.map(r => r[0]))].filter(n => counts[n])
+        .sort((a, b) => (a === "其他／不分系") - (b === "其他／不分系") || counts[b] - counts[a]);
+      document.getElementById("comb-filter-category").innerHTML =
+        `<button type="button" onclick="pickCategory('all', this)" class="${BTN_ON}">全部類科</button>` +
+        names.map(n => `<button type="button" onclick="pickCategory('${n}', this)" class="${BTN_OFF}">${n} (${counts[n]})</button>`).join("");
+    }
+    function pickCategory(name, el) {
+      setCombFilterOption("category", name, el);
+      filterCombinations();
+    }
+    function heroSearch() {
+      document.getElementById("comb-search-input").value = document.getElementById("hero-search").value;
+      switchTab("combination");
+      filterCombinations();
+    }
+
     let currentTab = "brochure";
     let currentViewMode = "card";
     let displayedCombCount = 20;
@@ -676,6 +722,7 @@
       system: "all",
       grade: "all",
       method: "all",
+      category: "all",
       sort: "school"
     };
 
@@ -685,8 +732,12 @@
        D. 初始化
        ==================================================== */
     window.addEventListener("DOMContentLoaded", () => {
+      renderCategoryButtons();
       renderBrochures();
       filterCombinations();
+      document.getElementById("stat-brochure").innerText = brochureData2026.length;
+      document.getElementById("stat-comb").innerText = RAW_COMBINATIONS.length;
+      document.getElementById("stat-school").innerText = new Set(RAW_COMBINATIONS.map(r => r[3])).size;
       document.getElementById("brochure-count-badge").innerText = brochureData2026.length;
       document.getElementById("comb-count-badge").innerText = RAW_COMBINATIONS.length;
     });
@@ -702,14 +753,15 @@
       const bPanel = document.getElementById("panel-brochure");
       const cPanel = document.getElementById("panel-combination");
 
-      const inactiveClass = "flex-1 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900";
-      const activeClass = "flex-1 py-2 text-xs sm:text-sm font-bold rounded-lg transition-all duration-200 flex items-center justify-center gap-1.5 shadow-sm bg-white text-brand-700";
+      const inactiveClass = "flex-1 sm:flex-none sm:px-8 py-4 text-sm sm:text-base border-b-4 flex items-center justify-center gap-2 border-transparent text-slate-600 font-medium";
+      const activeClass = "flex-1 sm:flex-none sm:px-8 py-4 text-sm sm:text-base border-b-4 flex items-center justify-center gap-2 border-brand-600 text-brand-700 font-bold";
 
       bBtn.className = inactiveClass;
       cBtn.className = inactiveClass;
 
       bPanel.classList.add("hidden");
       cPanel.classList.add("hidden");
+      cPanel.classList.remove("lg:grid");
 
       if (tab === "brochure") {
         bBtn.className = activeClass;
@@ -718,10 +770,11 @@
       } else if (tab === "combination") {
         cBtn.className = activeClass;
         cPanel.classList.remove("hidden");
+        cPanel.classList.add("lg:grid");
         renderCombinationResults();
       }
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('query-tabs').scrollIntoView({ behavior: 'smooth' });
     }
 
     /* ====================================================
@@ -732,7 +785,9 @@
       const title = `【轉學考】${school} 報名與重要日程`;
       const details = `學校名稱：${school}\n報名時間：${startDate} 起\n書審繳交截止：${docDeadline}\n考試時間：${examTime}\n招生專區：${officialUrl}\n\n提醒：請依照學校教務處公告之最新簡章為準。`;
       const location = `${school}`;
-      const dates = `${startDate}/${endDate}`;
+      // Google 行事曆全天活動的結束日「不包含當天」，需加一天
+      const end = new Date(Date.UTC(+endDate.slice(0, 4), +endDate.slice(4, 6) - 1, +endDate.slice(6, 8) + 1));
+      const dates = `${startDate}/${end.toISOString().slice(0, 10).replace(/-/g, "")}`;
       
       const baseUrl = "https://calendar.google.com/calendar/render";
       const params = new URLSearchParams({
@@ -745,22 +800,44 @@
       return `${baseUrl}?${params.toString()}`;
     }
 
+    /* 簡稱對照：要新增簡稱，直接在這兩張表加一行 */
+    const SCHOOL_ALIASES = {
+      "台大": "台灣大學", "成大": "成功大學", "政大": "政治大學", "清大": "清華大學",
+      "交大": "交通大學", "陽明交大": "陽明交通大學", "師大": "師範大學", "台師大": "台灣師範大學",
+      "北科大": "台北科技大學", "北科": "台北科技大學", "台科大": "台灣科技大學", "台科": "台灣科技大學",
+      "高科大": "高雄科技大學", "雲科大": "雲林科技大學", "屏科大": "屏東科技大學", "虎科大": "虎尾科技大學",
+      "海大": "海洋大學", "暨大": "暨南", "輔大": "輔仁大學", "淡大": "淡江大學",
+      "北醫": "台北醫學大學", "高醫": "高雄醫學大學", "北商": "台北商業大學"
+    };
+    const DEPT_ALIASES = {
+      "資工": "資訊工程", "資管": "資訊管理", "企管": "企業管理", "財金": "財務金融",
+      "國企": "國際企業", "工管": "工業", "土木": "土木工程", "機械": "機械工程",
+      "電機": "電機工程", "化工": "化學工程", "外文": "外國語文", "應外": "應用外", "公行": "公共行政"
+    };
+    const normalizeText = text => String(text).toLowerCase().replace(/臺/g, "台");
+    // 原字詞比對整列文字；簡稱另外比對學校名稱或學系名稱
+    function matchToken(token, rowText, school, dept) {
+      if (normalizeText(rowText).includes(token)) return true;
+      if (SCHOOL_ALIASES[token] && normalizeText(school).includes(SCHOOL_ALIASES[token])) return true;
+      return !!DEPT_ALIASES[token] && normalizeText(dept).includes(DEPT_ALIASES[token]);
+    }
+
     function renderBrochures() {
       const tbody = document.getElementById("brochure-table-body");
       const cardContainer = document.getElementById("brochure-card-container");
       const noDataView = document.getElementById("no-brochure-view");
       const countEl = document.getElementById("brochure-filtered-count");
-      const kw = brochureState.keyword.trim().toLowerCase();
+      const tokens = normalizeText(brochureState.keyword).split(/\s+/).filter(Boolean);
 
       const filtered = brochureData2026.filter(item => {
         if (brochureState.type !== "all" && item.type !== brochureState.type) return false;
         if (brochureState.system !== "all" && item.system !== brochureState.system) return false;
         if (brochureState.region !== "all" && item.region !== brochureState.region) return false;
 
-        if (kw) {
-          const matchStr = `${item.school} ${item.subName || ''} ${item.type} ${item.system} ${item.region}`.toLowerCase();
-          if (!matchStr.includes(kw)) return false;
-        }
+        const matchStr = `${item.school} ${item.subName || ''} ${item.type} ${item.system} ${item.region}`;
+        const members = (item.subName || "").split("/").map(m => m.trim());
+        if (!tokens.every(tok => matchToken(tok, matchStr, item.school, "") ||
+            members.includes((SCHOOL_ALIASES[tok] || tok).replace(/大學$/, "")))) return false;
 
         return true;
       });
@@ -777,6 +854,11 @@
       noDataView.classList.add("hidden");
 
       filtered.forEach(item => {
+        // 沒有簡章連結的學校（停辦／停招／未公告）不顯示按鈕
+        const hasBrochure = !!item.officialUrl;
+        const statusLabel = item.regPeriod === "未公告" ? "簡章未公告" : "停辦／停招";
+        const statusBadge = `<span class="inline-block px-2.5 py-1 text-xs text-slate-600 bg-slate-100 border border-slate-200 rounded-lg font-medium">${statusLabel}</span>`;
+
         const calUrl = getGoogleCalendarUrl(
           item.school, 
           item.calStartDate, 
@@ -803,6 +885,7 @@
           <td class="py-3 px-3 align-middle text-brand-700 font-semibold whitespace-nowrap">
             ${item.examDate}
           </td>
+          ${hasBrochure ? `
           <td class="py-3 px-3 align-middle text-center whitespace-nowrap">
             <a 
               href="${item.officialUrl}" 
@@ -825,6 +908,7 @@
               <span>加到行事曆</span>
             </a>
           </td>
+          ` : `<td colspan="2" class="py-3 px-3 align-middle text-center">${statusBadge}</td>`}
         `;
         tbody.appendChild(tr);
 
@@ -852,6 +936,7 @@
             </div>
           </div>
 
+          ${hasBrochure ? `
           <div class="pt-2 border-t border-slate-100 grid grid-cols-2 gap-2">
             <a 
               href="${item.officialUrl}" 
@@ -872,6 +957,7 @@
               <span>加到行事曆</span>
             </a>
           </div>
+          ` : `<div class="pt-2 border-t border-slate-100 text-center">${statusBadge}</div>`}
         `;
         cardContainer.appendChild(card);
       });
@@ -932,7 +1018,7 @@
         clearBtn.classList.add("hidden");
       }
 
-      const tokens = combFilterState.keyword.split(/\s+/).filter(Boolean);
+      const tokens = normalizeText(combFilterState.keyword).split(/\s+/).filter(Boolean);
 
       filteredCombinations = RAW_COMBINATIONS.filter(item => {
         // item: [pub, reg, sys, sch, dept, grd, qta, sub, note]
@@ -945,9 +1031,11 @@
           if (!item[7].includes(combFilterState.method)) return false;
         }
 
+        if (combFilterState.category !== "all" && categorize(item[4]) !== combFilterState.category) return false;
+
         if (tokens.length > 0) {
-          const rowText = `${item[3]} ${item[4]} ${item[5]} ${item[6]} ${item[7]} ${item[8]} ${item[1]} ${item[0]} ${item[2]}`.toLowerCase();
-          const isMatched = tokens.every(tok => rowText.includes(tok));
+          const rowText = `${item[3]} ${item[4]} ${item[5]} ${item[6]} ${item[7]} ${item[8]} ${item[1]} ${item[0]} ${item[2]}`;
+          const isMatched = tokens.every(tok => matchToken(tok, rowText, item[3], item[4]));
           if (!isMatched) return false;
         }
 
@@ -1003,7 +1091,7 @@
 
       if (currentViewMode === "card") {
         // 卡片檢視：嚴格僅顯示 學校與學系 / 年級 / 名額 / 考試科目 / 備註
-        container.className = "space-y-3";
+        container.className = "grid grid-cols-1 xl:grid-cols-2 gap-3 items-start";
         container.innerHTML = slice.map(item => {
           // item: [0:pub, 1:reg, 2:sys, 3:sch, 4:dept, 5:grd, 6:qta, 7:sub, 8:note]
           const subText = item[7];
@@ -1066,7 +1154,7 @@
                   <th class="py-3 px-2.5 whitespace-nowrap text-center min-w-[70px]">年級</th>
                   <th class="py-3 px-2.5 whitespace-nowrap text-center min-w-[90px]">
                     <div>名額</div>
-                    <div class="text-[10px] text-brand-600 font-medium">2025(2024)</div>
+                    <div class="text-[10px] text-brand-600 font-medium">2026(2025)</div>
                   </th>
                   <th class="py-3 px-3 min-w-[240px]">考試科目</th>
                   <th class="py-3 px-3 min-w-[130px]">備註</th>
@@ -1162,6 +1250,7 @@
         btn.className = "comb-filter-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 text-center";
       });
       el.className = "comb-filter-btn active py-1.5 px-2 rounded-lg text-xs font-medium border border-brand-500 bg-brand-50 text-brand-700 text-center";
+      if (category !== "category" && window.matchMedia("(min-width: 1024px)").matches) filterCombinations();
     }
 
     function applyCombFiltersAndClose() {
@@ -1176,8 +1265,9 @@
       combFilterState.system = "all";
       combFilterState.grade = "all";
       combFilterState.method = "all";
+      combFilterState.category = "all";
 
-      const categories = ['region', 'type', 'system', 'grade', 'method'];
+      const categories = ['region', 'type', 'system', 'grade', 'method', 'category'];
       categories.forEach(cat => {
         const group = document.getElementById(`comb-filter-${cat}`);
         if (group) {
@@ -1219,6 +1309,7 @@
       checkChip('system', '體系');
       checkChip('grade', '年級');
       checkChip('method', '考核');
+      checkChip('category', '類科');
 
       if (activeCount > 0) {
         badge.innerText = activeCount;
@@ -1378,22 +1469,11 @@
       `;
       document.body.appendChild(overlay);
 
-      // 建立列印容器
+      // 建立列印容器（每一頁是一個獨立的 A4 區塊）
       const printContainer = document.createElement("div");
       printContainer.id = "pdf-export-container";
-      printContainer.style.cssText = `
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 820px;
-        background: #ffffff;
-        color: #1e293b;
-        font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif;
-        padding: 36px 32px;
-        box-sizing: border-box;
-        z-index: 99998;
-        pointer-events: none;
-      `;
+      printContainer.style.cssText = `position: absolute; top: 0; left: 0; width: 820px; z-index: 99998; pointer-events: none;`;
+      const PAGE_H = 1159; // 820px 寬時的 A4 高度
 
       const watermarkUrl = createWatermarkPattern();
       const todayStr = new Date().toLocaleDateString('zh-TW');
@@ -1418,26 +1498,14 @@
             <td style="padding: 8px 8px; color: #64748b; font-size: 10px; width: 110px;">${item[8] || '-'}</td>
           </tr>
         `;
-      }).join('');
+      });
 
-      printContainer.innerHTML = `
-        <!-- 滿版防偽浮水印背景層 -->
-        <div style="
-          position: absolute;
-          top: 0; left: 0; right: 0; bottom: 0;
-          background-image: url('${watermarkUrl}');
-          background-repeat: repeat;
-          pointer-events: none;
-          z-index: 1;
-        "></div>
-
-        <!-- 報表主內容層 -->
-        <div style="position: relative; z-index: 2;">
+      const headerHtml = `
           <!-- 標頭 -->
           <div style="border-bottom: 2px solid #0284c7; padding-bottom: 12px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: flex-end;">
             <div>
               <h1 style="font-size: 20px; font-weight: bold; color: #0284c7; margin: 0;">大學轉學考投考組合查詢清單</h1>
-              <p style="font-size: 11px; color: #64748b; margin: 4px 0 0 0;">資料來源：龍門轉學考資訊站（2025/2024雙年度名額對比）</p>
+              <p style="font-size: 11px; color: #64748b; margin: 4px 0 0 0;">資料來源：龍門轉學考資訊站（2026/2025雙年度名額對比）</p>
             </div>
             <div style="text-align: right; font-size: 11px; color: #64748b;">
               <span>匯出日期：${todayStr}</span><br>
@@ -1445,8 +1513,17 @@
             </div>
           </div>
 
-          <!-- 表格 -->
-          <table style="width: 100%; border-collapse: collapse; text-align: left;">
+      `;
+
+      const createPage = () => {
+        const page = document.createElement("div");
+        page.className = "pdf-page";
+        page.style.cssText = `position: relative; width: 820px; min-height: ${PAGE_H}px; padding: 36px 32px 28px; box-sizing: border-box; display: flex; flex-direction: column; background: #ffffff; color: #1e293b; font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans TC', sans-serif;`;
+        page.innerHTML = `
+          <div style="position: absolute; inset: 0; background-image: url('${watermarkUrl}'); background-repeat: repeat; z-index: 1;"></div>
+          <div style="position: relative; z-index: 2;">
+            ${headerHtml}
+            <table style="width: 100%; border-collapse: collapse; text-align: left; line-height: 1.5;">
             <thead>
               <tr style="background: #f1f5f9; border-bottom: 1.5px solid #cbd5e1; font-size: 11px; color: #334155;">
                 <th style="padding: 8px 6px; text-align: center;">序</th>
@@ -1457,47 +1534,47 @@
                 <th style="padding: 8px 8px;">備註</th>
               </tr>
             </thead>
-            <tbody>
-              ${tableRows}
-            </tbody>
-          </table>
-
-          <!-- 頁尾提醒 -->
-          <div style="margin-top: 16px; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 10px; color: #94a3b8; display: flex; justify-content: space-between;">
-            <span>註：標示「考科調整」或「*」者代表該年度考科評分有變動；實際招考規範依各校簡章為準。</span>
-            <span>龍門轉學考 輔考規劃諮詢</span>
+              <tbody></tbody>
+            </table>
           </div>
-        </div>
-      `;
+          <div style="position: relative; z-index: 2; margin-top: auto; padding-top: 12px; border-top: 1px solid #e2e8f0; font-size: 10px; line-height: 1.8; color: #64748b; display: flex; justify-content: space-between; gap: 12px;">
+            <span>註：標示「考科調整」或「*」者代表該年度考科評分有變動；實際招考規範依各校簡章為準。</span>
+            <span class="pdf-page-no" style="white-space: nowrap;">龍門轉學考</span>
+          </div>
+        `;
+        printContainer.appendChild(page);
+        return page;
+      };
 
       document.body.appendChild(printContainer);
 
       try {
-        const canvas = await html2canvas(printContainer, {
-          scale: 2,
-          useCORS: true,
-          backgroundColor: "#ffffff",
-          logging: false
+        if (document.fonts) await document.fonts.ready;
+
+        // 逐列放入，放不下就換頁
+        let page = createPage();
+        tableRows.forEach(row => {
+          let body = page.querySelector("tbody");
+          body.insertAdjacentHTML("beforeend", row);
+          if (page.offsetHeight > PAGE_H && body.rows.length > 1) {
+            body.lastElementChild.remove();
+            page = createPage();
+            page.querySelector("tbody").insertAdjacentHTML("beforeend", row);
+          }
         });
 
         const jsPDFConstructor = (window.jspdf && window.jspdf.jsPDF) ? window.jspdf.jsPDF : window.jsPDF;
         const pdf = new jsPDFConstructor("p", "pt", "a4");
+        const pages = [...printContainer.querySelectorAll(".pdf-page")];
 
-        const imgWidth = 595.28;
-        const pageHeight = 841.89;
-        const imgHeight = (canvas.height * imgWidth) / canvas.width;
-        let heightLeft = imgHeight;
-        let position = 0;
-
-        const imgData = canvas.toDataURL("image/png");
-        pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
-        heightLeft -= pageHeight;
-
-        while (heightLeft > 0) {
-          position = heightLeft - imgHeight;
-          pdf.addPage();
-          pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
-          heightLeft -= pageHeight;
+        for (let i = 0; i < pages.length; i++) {
+          pages[i].querySelector(".pdf-page-no").textContent = `龍門轉學考　第 ${i + 1} / ${pages.length} 頁`;
+          const canvas = await html2canvas(pages[i], { scale: 2, useCORS: true, backgroundColor: "#ffffff", logging: false });
+          // 單一列特別長時整頁等比縮小，避免被切掉
+          const ratio = Math.min(595.28 / canvas.width, 841.89 / canvas.height);
+          const w = canvas.width * ratio;
+          if (i > 0) pdf.addPage();
+          pdf.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", (595.28 - w) / 2, 0, w, canvas.height * ratio);
         }
 
         const cleanDate = todayStr.replace(/[\/\-]/g, '');
