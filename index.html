@@ -1601,23 +1601,40 @@
     /* ====================================================
        I. 預約 1 對 1 諮詢 Modal 控制
        ==================================================== */
+// 取得網址列上的 print_id，若沒帶則預設為 '22666'
+    function getActivePrintId() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const rawId = urlParams.get('print_id');
+      return (rawId && rawId.trim() !== '') ? rawId.trim() : '22666';
+    }
+
+    // 網頁載入後，自動更新頁面上所有包含 print_id= 的連結
+    document.addEventListener("DOMContentLoaded", function() {
+      const activePrintId = getActivePrintId();
+      document.querySelectorAll('a[href*="print_id="]').forEach(link => {
+        try {
+          const url = new URL(link.href);
+          url.searchParams.set('print_id', activePrintId);
+          link.href = url.toString();
+        } catch (e) {}
+      });
+    });
+
+    // 開啟預約諮詢彈窗時，動態帶入對應的 print_id 到 iframe
     function openConsultModal() {
-      const modal = document.getElementById("consultModal");
-      const iframe = document.getElementById("consultIframe");
-      const card = document.getElementById("consultModalCard");
+      const activePrintId = getActivePrintId();
+      const modal = document.getElementById('consultModal');
+      const card = document.getElementById('consultModalCard');
+      const iframe = document.getElementById('consultIframe');
+      
+      iframe.src = `https://www.long-men.com.tw/EDM/edm364/index.jsp?print_id=${encodeURIComponent(activePrintId)}`;
 
-      // 載入官方填單網頁
-      if (!iframe.src || iframe.src === "about:blank" || iframe.src === window.location.href) {
-        iframe.src = "https://www.long-men.com.tw/EDM/edm364/index.jsp?print_id=22666";
-      }
-
-      modal.classList.remove("hidden");
+      modal.classList.remove('hidden');
       setTimeout(() => {
-        modal.classList.remove("opacity-0");
-        card.classList.remove("scale-95");
-        card.classList.add("scale-100");
+        modal.classList.remove('opacity-0');
+        card.classList.remove('scale-95');
+        card.classList.add('scale-100');
       }, 10);
-      document.body.style.overflow = "hidden";
     }
 
     function closeConsultModal() {
